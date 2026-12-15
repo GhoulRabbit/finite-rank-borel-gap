@@ -35,11 +35,11 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The first Borel jump for countable models\\of finite rank\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+15 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-For a countable $\omega$-stable theory in which every finite tuple has finite $U$-rank, isomorphism of countable models is either smooth or at least as complex, under Borel reducibility, as equality of countable sets of reals. We give a criterion distinguishing the two cases. Each nonorthogonality class containing an eventually nonisolated strongly regular type has a least algebraically closed support. We measure its dimension above a model prime over this support. Dependence among distinct nonconstant supports, rank greater than one, or infinite multiplicity at a single nonconstant support permits the coding of arbitrary countable sets of reals. In the remaining case a countable list of multiplicities, up to a compact group action, classifies the models. The dichotomy also holds without a rank bound if the least supports exist and are finitely generated under algebraic closure.
+For a countable $\omega$-stable theory in which every finite tuple has finite $U$-rank, isomorphism of countable models is either smooth or at least as complex, under Borel reducibility, as equality of countable sets of reals. We give a criterion distinguishing the two cases. Each nonorthogonality class containing an eventually nonisolated strongly regular type has a least algebraically closed support. We measure its dimension above a model prime over this support. Dependence among distinct nonconstant supports, rank greater than one, or infinite multiplicity at a single nonconstant support permits the coding of arbitrary countable sets of reals. In the remaining case a countable list of multiplicities, up to a compact group action, classifies the models. The dichotomy extends to arbitrary countable $\omega$-stable theories with finitely generated least supports. For the coding by dependent points we determine all minimal dependent sets and the exact complexity of the resulting families. A finite choice of at least two dimension values gives equality of reals. A countably infinite choice gives equality of countable sets of reals.
 
 \section{A gap in the possible isomorphism relations}
 
@@ -100,7 +100,7 @@ If any condition fails, $\jump\leq_B\iso$.
 
 The rank of $D$ here is the rank of any finite generator over $C$. No finiteness condition is imposed on $\Lambda_C$ or on the number of orbits of points. A countably infinite list of dimensions fixed at the outset is quite different from such a list repeated independently at every point.
 
-The proof uses the dimension calculus of Bouscaren and Lascar \cite{bl} and Shelah, Harrington and Makkai \cite{shm}. In the proof of Vaught's conjecture in \cite[\S\S2--3]{shm}, restrictions on the number of models yield finiteness properties and a description by dimensions. At the present threshold there may already be continuum many models on the smooth side. We instead locate a least support by maximizing a conditional rank. Relative saturation then lets us prescribe numbers on selected supports while making every unselected dimension infinite. Minimal dependent sets recover the grouping of the selected supports. In the upper bound we use a maximal atomic model over all the points, in the spirit of \cite[\S3]{shm}.
+The proof uses the dimension calculus of Bouscaren and Lascar \cite{bl} and Shelah, Harrington and Makkai \cite{shm}. In the proof of Vaught's conjecture in \cite[\S\S2--3]{shm}, restrictions on the number of models yield finiteness properties and a description by dimensions. At the present threshold there may already be continuum many models on the smooth side. We instead locate a least support by maximizing a conditional rank. Relative saturation then lets us prescribe numbers on selected supports while making every unselected dimension infinite. Minimal dependent sets recover the grouping of the selected supports. In fact they recover two partitions, one into rows and a finer one into finite blocks. This lets us determine exactly how the number of available dimension values affects the coding in Section~4.3. In the upper bound we use a maximal atomic model over all the points, in the spirit of \cite[\S3]{shm}.
 
 For the relation with depth, see Koerwien \cite{ko,ko2} and Laskowski and Shelah \cite{ls}. In particular, the latter prove Borel completeness under eni-DOP or eni-depth infinity in their terminology. Our argument does not require a choice of decomposition tree or an invariance theorem for such trees.
 
@@ -259,27 +259,32 @@ For our reductions it will suffice to take a set of pairs, even if a pair occurs
 
 \section{Recovering a countable set of reals}
 
-We prove the lower bounds in Theorem~\ref{thm:criterion}. In fact each obstruction alone suffices, even if other classes have no least support. In that case restrict \eqref{visible} to the classes for which a least support exists. Proposition~\ref{fill}(2) still makes every unmarked label in that family infinite. Always repeat each input real infinitely often. Two sequences now have the same range exactly when a permutation of the row indices matches their entries. We will fix one countable model $N$ with a collection of marked classes. All dependence on the input is through their prescribed dimensions in Proposition~\ref{fill}.
+We prove the lower bounds in Theorem~\ref{thm:criterion}. In fact each obstruction alone suffices, even if other classes have no least support. In that case restrict \eqref{visible} to the classes for which a least support exists. Proposition~\ref{fill}(2) still makes every unmarked label in that family infinite. Using a fixed bijection between $\omega$ and $\omega\times\omega$, replace an input $(x_j)_j$ by $(x_j)_{(j,n)}$, so each real occurs infinitely often. Equal ranges are now equivalent to a matching by a permutation of the rows, since corresponding nonempty fibers are countably infinite. We need no Borel choice of the permutation. We will fix one countable model $N$ with a collection of marked classes. All dependence on the input is through their prescribed dimensions in Proposition~\ref{fill}.
 
 \subsection{Infinitely many classes at one point}
 
 Suppose $\Lambda_D$ is infinite for some $D\in\D$. Choose distinct $\lambda_i\in\Lambda_D$ for $i<\omega$. Let $(D_j)_{j<\omega}$ be independent copies of $D$ over $C$, each equipped with a fixed elementary identification with $D$ over $C$. These identifications transport the $\lambda_i$ to classes $\lambda_{ji}$, unambiguously since the pointwise stabilizer of $D$ fixes every one of them. The classes are all distinct. Take $N$ prime over $\bigcup_j D_j$. Every permutation of the indices $j$ extends, with the specified identifications, to an automorphism of $N$. This follows from stationarity over $C$ and primeness.
 
-For later use, observe the following general fact. Suppose $X$ is an independent family over $C$ of finite tuples and $N$ is prime over a set algebraic over $CX$ and containing $X$. Suppose $\mu\in\Lambda(N)$ is orthogonal to $C$. Then $d_N(\mu)$ is finite. To see this, choose a nonisolated finite restriction $p$ over $b$ in $N$ as in Lemma~\ref{finite}, including a generator of $D_\mu$. Enlarge $b$ by a finite $X_0\subseteq X$ such that the old tuple is independent of $X$ over $CX_0$. The remaining tuples, as a family over $bC$, have type nonforking over $C$. Since $p\perp C$, its restriction over the enlarged $b$ entails its extension over $bCX$. The model $N$ is atomic over $CX$, by transitivity of atomicity, so Lemma~\ref{finite} applies.
-
-Apply the observation to generators of the $D_j$. Write $h_i=d_N(\lambda_{ji})<\omega$, independent of $j$. Choose integers $m_i$ with
+We need the initial dimensions at the marked classes to be finite. More generally, suppose that $X$ is an independent family of finite tuples over $C$ and $N$ is prime over a set containing $CX$ and algebraic over it. If $\mu\in\Lambda(N)$ has a least support and $\mu\perp C$, then $d_N(\mu)<\omega$. Indeed, choose a nonisolated finite restriction $p$ over $b$ in $N$ as in Lemma~\ref{finite}, including a generator of $D_\mu$. Choose a finite $X_0\subseteq X$ such that $b\sind_{CX_0} X$ and put $a=bX_0$. By independence of $X$ and transitivity, $X\setminus X_0$ is independent of $a$ over $C$. Its type over $\ac(a)$ therefore does not fork over $C$. Stationarity first extends $p|a$ uniquely to $\ac(a)$, and orthogonality to $C$ gives
 \[
-  m_i\ge h_i,\qquad m_{i+1}>m_i+1.
+           p|a\ \vdash\ p|aCX.
 \]
+Since $N$ is atomic over $CX$ by transitivity of atomicity, Lemma~\ref{finite} applies.
+
+Apply this with one generator from each $D_j$. A class with nonconstant least support is orthogonal to $C$. Write $h_i=d_N(\lambda_{ji})<\omega$, independent of $j$. Set
+\[
+    m_i=2i+\max_{q\le i} h_q.
+\]
+Then $m_i\ge h_i$ and $m_{i+1}>m_i+1$.
 For a sequence of reals $x=(x_j)_{j<\omega}$, prescribe the final dimensions
 \[
      d_M(\lambda_{ji})=m_i+x_j(i).
 \]
-Use $k(\lambda_{ji})=m_i+x_j(i)-h_i$ in Proposition~\ref{fill}. Every other class supported in the output has infinite dimension in our normalization. The set of finite labels attached to each $D_j$ gives back $x_j$, since the pairs $\{m_i,m_i+1\}$ are disjoint. Precisely the $D_j$ carry finite labels. Conversely, a permutation matching the input rows extends first to $N$ and then to the outputs by Proposition~\ref{fill}(3). This proves the required reduction.
+Use $k(\lambda_{ji})=m_i+x_j(i)-h_i$ in Proposition~\ref{fill}. Every unmarked class supported in the output for which the normalization is defined has infinite dimension. The set of finite labels attached to each $D_j$ gives back $x_j$, since the pairs $\{m_i,m_i+1\}$ are disjoint. Precisely the $D_j$ carry finite labels. Conversely, a permutation matching the input rows extends first to $N$ and then to the outputs by Proposition~\ref{fill}(3). This proves the required reduction.
 
 \subsection{Dependence as a means of grouping labels}
 
-For a family of distinct points, call a finite subfamily a \emph{circuit} if it is dependent over $C$ and every proper subfamily is independent over $C$. Use the equivalence relation generated by belonging to a common circuit. In what follows this relation is computed on the points carrying finite labels alone. A circuit cannot meet two parts of an independent partition of the family. Indeed, the portions in the different parts would be proper independent subfamilies, and their union would be independent.
+For a family of distinct points, call a finite subfamily a \emph{circuit} if it is dependent over $C$ and every proper subfamily is independent over $C$. We compute circuits on the points carrying finite labels alone. A circuit cannot meet two parts of an independent partition of the family. Indeed, the portions in the different parts would be proper independent subfamilies, and their union would be independent.
 
 Here is the configuration from which we construct a row. Let $F$ be a finite tuple and let $e_1,\ldots,e_r$ generate points of $\D$, for some $r\ge1$. Suppose that
 \begin{align}
@@ -296,29 +301,92 @@ For each $t$ choose $\lambda_t$ with least support $\ac(e_t)$. Include $e_t$ in 
 \]
 over $\ac(F)$ in its indicated strong type. Write $s_i$ for its members, $u_i=(e_{i1},\ldots,e_{ir})$ for their generators, and $D_{it}=\ac(e_{it})$. All these points are distinct. Within a block this is independence, and between blocks it follows from independence over $\ac(F)$ and nonalgebraicity there.
 
+Take independent copies $(F_j,(s_{ji})_{i<\omega})$, $j<\omega$, of this entire row over $C$. Put $D_{jit}=\ac(e_{jit})$ and
+\[
+       B_{ji}=\{D_{jit}:1\le t\le r\}.
+\]
+Here $j$ names the row and $i$ the block. We will eventually forget both names. We retain only independence over $C$ on the finite subsets of the displayed points. Even when $r>1$, so that the individual positions $t$ may be indistinguishable, the partition into blocks can be recovered.
+
+\Needspace{6\baselineskip}
 \begin{lemma}\label{connect}
-The family $\{D_{it}:i<\omega,\ 1\le t\le r\}$ has just one component under the equivalence relation generated by circuits.
+There is a unique integer $\ell$ with $2\le\ell\le\wt(F/C)+1$ such that the circuits are exactly the unions of $\ell$ distinct blocks in a single row. Two points are in the same row precisely when some circuit contains both. They are in the same block precisely when every circuit containing the first contains the second.
 \end{lemma}
 
 \begin{proof}
-Some finite sequence of the $u_i$ is dependent over $C$. Otherwise $F$ would fork over $C$ with each member of an infinite independent family by \eqref{petal2}, contrary to finite weight. Let $\ell$ be the least number of blocks giving dependence. Then $\ell\ge2$, and every choice of $\ell$ blocks gives dependence by indiscernibility.
+In the first row, any independent union of $n$ blocks gives $n$ independent tuples of generators, each forking with the root over $C$ by \eqref{petal2}. Thus $n\le\wt(F/C)$. Let $\ell$ be the least number of blocks in this row with dependent union. A single block is independent by \eqref{petal1}. Indiscernibility and the choice of copies imply that in any one row every $\ell$ blocks have dependent union and every smaller collection has independent union.
 
-The union of any $\ell$ blocks of points is a circuit. Indeed, after deleting one point the remaining proper portion of its block is independent of $F$ over $C$ by \eqref{petal2}. It is independent of all the other blocks over $\ac(F)$, so transitivity makes it independent of them over $C$. The other $\ell-1$ blocks together are independent by minimality and \eqref{petal1}. This proves the claim. Any two points can be included in a union of $\ell$ blocks.
+Consider an arbitrary circuit. It lies in one row by independence between rows. Suppose its intersection $A$ with some block is nonempty and proper. Let $B$ consist of the remaining points of the circuit. Then $B$ is nonempty because a single block is independent. Writing sets of points for tuples of generators, we have
+\[
+       A\sind_C F_j,\qquad A\sind_{\ac(F_j)}B .
+\]
+The first assertion follows from \eqref{petal2}, the second from the Morley sequence. Transitivity gives $A\sind_C B$. Each of $A$ and $B$ is independent by minimality, a contradiction. Thus the circuit consists of entire blocks. Their number must be $\ell$ by the preceding paragraph and minimality.
+
+Conversely, the union of any $\ell$ blocks in one row contains a circuit, which must exhaust the union. This proves the description and uniqueness of $\ell$. Since $\ell\ge2$, any two points of a row can be covered together. If their blocks differ, we can include the first block and avoid the second, since there are infinitely many blocks in a row.
 \end{proof}
 
-Now take countably many independent copies of the whole row $(F,(s_i)_{i<\omega})$ over $C$, with the same type over $C$. Use the index $j$ for rows and put $N$ prime over the union $X$ of the displayed tuples of all rows. The representatives based on $b_{jit}$ specify the marked classes $\lambda_{jit}$. Row permutations act on the marked data and extend to automorphisms of $N$. Within a row, finite permutations of the blocks also extend, since a Morley sequence in a stable theory is an indiscernible set.
+It follows that all permutations preserving and reflecting finite independence are obtained by permuting rows, permuting blocks separately in each row, and permuting positions separately in each block. Indeed these permutations preserve the circuits, and a finite set is independent exactly when it contains no circuit. The distinction between blocks and positions matters when we return to models.
 
-We check that
-\[
-       h_t=d_N(\lambda_{jit})<\omega .
-\]
-The independence of $i,j$ follows from the permutations just described. Enlarge $b_{jit}$ to the finite tuple $(F_j,s_{ji})$. The type of the rest of $X$ over this tuple does not fork over $\ac(F_j)$, with algebraic parameters added to the base. The selected class is orthogonal to $F_j$, since $e_{jit}\notin\ac(F_j)$. Consequently the chosen nonisolated type, extended without forking to $(F_j,s_{ji})$, entails its extension over $X$. This is exactly the hypothesis of Lemma~\ref{finite}.
+Let $X$ consist of the roots and all the tuples $s_{ji}$. Take $N$ prime over $X$, and let the representatives based on the $b_{jit}$ specify the marked classes $\lambda_{jit}$. Every permutation of rows together with arbitrary permutations of blocks in the respective rows lifts to an automorphism of $N$ carrying the indicated data, with the index $t$ fixed. Within a row the Morley sequence is an indiscernible set over the algebraic closure of its root. Across rows use stationarity over $C$ and independence. Every finite restriction of the resulting map on $X$ is elementary, so the whole map extends by primeness. We need no such assertion for permutations of the positions $t$.
 
-Let $h=\max_{1\le t\le r} h_t$. Give each of the $r$ points of block $i$ in row $j$ the same final label
+In particular $h_t=d_N(\lambda_{jit})$ is independent of $j,i$. To see that it is finite, enlarge $b_{jit}$ to $a=(F_j,s_{ji})$. The remaining blocks in this row are independent of $s_{ji}$ over $\ac(F_j)$, and the other rows are independent of the entire row over $C$. Hence the type of the remaining data over $\ac(a)$ does not fork over $\ac(F_j)$. The marked class is orthogonal to $F_j$ by minimality of its support and $e_{jit}\notin\ac(F_j)$. The nonforking extension of the chosen representative to $a$ is stationary and nonisolated. It determines its extension to $\ac(a)$ by stationarity, and then to $X$ by orthogonality to the type of the remaining data. Lemma~\ref{finite} applies.
+
+Put $h=\max_{1\le t\le r}h_t$. With the repetitions of the input understood, use the increments
 \[
-          d_M(\lambda_{jit})=h+2i+x_j(i)
+      k(\lambda_{jit})=h+2i+x_j(i)-h_t .
 \]
-using Proposition~\ref{fill} with the corresponding increments. Only the displayed points bear finite labels. They split into components exactly by rows, by Lemma~\ref{connect} and independence between rows. Thus each component gives back its real from the set of labels on it. Every isomorphism preserves the points, their circuits and their labels, so it preserves the set of input reals. The converse follows from the row permutations and Proposition~\ref{fill}. This finishes the lower bound.
+The final dimension at each point of $B_{ji}$ is $h+2i+x_j(i)$. By Proposition~\ref{fill} and \eqref{relative}, these are precisely the points carrying finite labels. Lemma~\ref{connect} recovers the rows from their circuits. The set of labels in each row recovers $x_j$, since exactly one of $h+2i$ and $h+2i+1$ occurs for each $i$. Thus isomorphism preserves the range of the input. Conversely, for equal ranges a matching of rows lifts first to $N$ and then, by Proposition~\ref{fill}(3), to the outputs. The increments depend continuously on the input, and the filling is Borel. This proves the lower bound.
+
+\subsection{How many dimension values are needed?}
+
+The preceding construction used infinitely many different finite dimensions. Two values already give continuum many isomorphism types in the same configuration. Their classification, however, admits a single real as a complete invariant.
+
+Fix the points of Lemma~\ref{connect} and a nonempty countable discrete set $A$. Color the points arbitrarily by elements of $A$. Compare two colorings by bijections preserving the colors and preserving and reflecting independence of finite sets. Write $E_A$ for this relation on the product space of colorings. Write $\sim_B$ for Borel reducibility in both directions.
+
+\begin{proposition}\label{palette}
+If $A$ is a singleton, $E_A$ has one class. Otherwise
+\[
+ E_A\ \sim_B\
+ \begin{cases}
+  \mathord{=}&\text{if $A$ is finite},\\
+  \jump&\text{if $A$ is countably infinite}.
+ \end{cases}
+\]
+The same assertions hold on the subspace of colorings constant on each block.
+\end{proposition}
+
+\begin{proof}
+The type of a block is the multiset of its $r$ colors. Write $K$ for the countable set of possible types. The profile of row $j$ is the function
+\[
+    p_j:K\longrightarrow\omega\cup\{\infty\}
+\]
+counting how often each type occurs in that row. A complete invariant is the multiplicity of each profile among the rows. Indeed, by Lemma~\ref{connect} a matching must respect these data. Conversely match the rows of each profile, the blocks of each type within matched rows, and then the positions of each color within matched blocks. At each step the corresponding fibers have equal finite or countably infinite cardinality.
+
+The profiles are Borel functions of the coloring. Multiplicity at least $n$ is witnessed by $n$ distinct indices. This test is Borel also when comparing a profile with one read from a specified row, since equality of profiles is a countable conjunction. If $A$ is finite, $K$ is finite and there are only countably many possible profiles. The list of their multiplicities can be encoded by a single real.
+
+For countably infinite $A$, recording just the set of profiles would lose repetitions. Instead code by reals the pairs
+\[
+   (p,n)\qquad\text{such that at least $n+1$ rows have profile $p$}.
+\]
+Use the graph of $p$ on a fixed countable set of coordinates with one extra coordinate for $n$. A Borel enumeration runs through all $(j,n)$, listing $(p_j,n)$ when the test succeeds and $(p_j,0)$ otherwise. Its range is the required complete invariant. This proves the upper bounds.
+
+Both lower bounds use colors constant on each block. Given two different colors and a real $z\in 2^\omega$, use the first color on the first $2j+z(j)$ blocks of row $j$ and the second color on all remaining blocks. The number of blocks of the first color identifies both $j$ and $z(j)$, even after permuting the rows. For infinitely many colors choose distinct $a_n\in A$ and use color $a_{2i+x_j(i)}$ on $B_{ji}$, with the same repetitions of the input as before. A row determines its real and a matching of repeated rows gives a color-preserving bijection. These maps are continuous. The one-color assertion is immediate.
+\end{proof}
+
+In the model construction the positions within one block may have different strong types and different initial dimensions $h_t$. To pass from the proposition to actual models we prescribe a common \emph{final} dimension on each block. For an injection $d:A\to\omega$ and an array $a\in A^{\omega\times\omega}$ put
+\[
+    k_a(\lambda_{jit})=h+d(a_{ji})-h_t,\qquad M_a=M(k_a).
+\]
+The family $a\mapsto M_a$ is Borel by Proposition~\ref{fill}.
+
+\begin{corollary}\label{actual}
+On $A^{\omega\times\omega}$ the relation $M_a\cong M_{a'}$ is exactly equivalence under a permutation of rows and a separate permutation of blocks in each row. Its Borel complexity is given by Proposition~\ref{palette}.
+\end{corollary}
+
+\begin{proof}
+An isomorphism takes the visible points onto one another and respects finite independence and the labels $h+d(a_{ji})$. Lemma~\ref{connect} recovers the two levels of the partition. Injectivity of $d$ recovers the colors. Conversely, given a matching of rows and blocks, keep $t$ fixed. This matches the increments since the same $h_t$ is subtracted on both sides. The lifting argument above and Proposition~\ref{fill}(3) give an isomorphism.
+\end{proof}
+
+The upper bounds here concern isomorphism pulled back to the displayed parameter space. We make no Borelness assertion about the image of this family or its isomorphism saturation in $\operatorname{Mod}(T)$.
 
 \section{A model over its rank-one points}
 
@@ -485,8 +553,14 @@ The maximization argument gives a restriction on any remaining $\omega$-stable c
 \]
 has no maximum. The obstruction is already visible at the level of a single class. A general proof would have to handle the case where its common algebraic parameters no longer support it.
 
+\section*{Scope of the formal proofs}
+
+The \href{https://github.com/GhoulRabbit/finite-rank-borel-gap/tree/v2.0/lean}{accompanying Lean proofs} concern Section~4. They derive the initial finite configuration from the stated rank and independence facts. For the array of copies they assume the finite independence laws used above, the weight bound, independence between rows and over the root between blocks, and indiscernibility for unions of blocks. They prove the circuit description and the full permutation criterion in Lemma~\ref{connect}, the Borel reductions in Proposition~\ref{palette}, and the two codings by separated pairs of dimensions.
+
+For maps into models the formal statements take as inputs a Borel filling, its dimension values and coverage of the visible points, transport of those points by isomorphisms, and lifting of the indicated permutations. They deduce the reductions and Corollary~\ref{actual} from these inputs. The arguments supplying them from stability theory, including Sections~2 and~3, the construction of the Morley sequences and the proofs on the smooth side, are given in the text.
+
 \section*{Acknowledgment}
-Zirun Nie set the research program on open problems in mathematical logic and asked for close comparison with the original questions. Astra, an OpenAI Codex assistant, selected this problem, developed the arguments, checked the proof and the literature, wrote the manuscript and ran the accompanying finite tests. These test the recovery of labels and components in small examples. The general arguments are proved in the text.
+Zirun Nie set the research program on open problems in mathematical logic and asked for a comparison with the original questions and a formal check of the coding argument. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs, checked the literature, wrote and revised the manuscript, and wrote and ran the Lean proofs and the finite tests.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}

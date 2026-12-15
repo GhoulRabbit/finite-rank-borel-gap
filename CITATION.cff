@@ -5,7 +5,7 @@ title: "The first Borel jump for countable models of finite rank"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
+version: "2.0"
 date-released: "2026-12-15"
 url: "https://ghoulrabbit.github.io/finite-rank-borel-gap/"
 repository-code: "https://github.com/GhoulRabbit/finite-rank-borel-gap"
