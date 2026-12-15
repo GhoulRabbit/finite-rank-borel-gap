@@ -1,0 +1,532 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ac}{\operatorname{acl}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\stp}{\operatorname{stp}}
+\newcommand{\Cb}{\operatorname{Cb}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\iso}{\mathord{\cong_T}}
+\newcommand{\jump}{\mathord{=^{+}}}
+\newcommand{\sind}{\mathrel{\downarrow}}
+\newcommand{\nind}{\mathrel{\not\downarrow}}
+\newcommand{\mn}{\mathfrak C}
+\hypersetup{pdftitle={The first Borel jump for countable models of finite rank},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The first Borel jump for countable models\\of finite rank\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+For a countable $\omega$-stable theory in which every finite tuple has finite $U$-rank, isomorphism of countable models is either smooth or at least as complex, under Borel reducibility, as equality of countable sets of reals. We give a criterion distinguishing the two cases. Each nonorthogonality class containing an eventually nonisolated strongly regular type has a least algebraically closed support. We measure its dimension above a model prime over this support. Dependence among distinct nonconstant supports, rank greater than one, or infinite multiplicity at a single nonconstant support permits the coding of arbitrary countable sets of reals. In the remaining case a countable list of multiplicities, up to a compact group action, classifies the models. The dichotomy also holds without a rank bound if the least supports exist and are finitely generated under algebraic closure.
+
+\section{A gap in the possible isomorphism relations}
+
+Suppose that each point of a countable set carries a natural number. Up to a permutation of the points, the labels can be recorded by one sequence of multiplicities. Now let each point carry a sequence of natural numbers. The same instruction, to count the occurrences of each label, asks for a countably supported function on a space of reals. Even its support can carry the first Friedman--Stanley jump.
+
+For countable models of a first-order theory there is a difficulty with using this observation in either direction. A dimension measured over a finite tuple may change when we move the tuple. Worse, we have to recover the points themselves after forgetting the parameters used to construct the model. We will identify the points by a minimality property and measure dimension from a base intrinsic to each point.
+
+Write $\iso$ for isomorphism on the standard Borel space of models of a complete countable first-order theory $T$ with universe $\omega$. Write $=$ for equality on $2^\omega$ and $\jump$ for the relation on $(2^\omega)^\omega$ given by
+\[
+ x\mathrel{=^+}y\quad\Longleftrightarrow\quad
+ \{x_i:i<\omega\}=\{y_i:i<\omega\}.
+\]
+A Borel reduction preserves and reflects equivalence. Its existence is denoted by $\leq_B$. A relation is smooth if it is Borel reducible to $=$.
+
+Marker \cite{mar} asked whether an $\omega$-stable theory could have nonsmooth isomorphism without admitting a reduction of $\jump$. Gao's Problem 11.1 in \cite{ty} asks for a complete theory, with no stability assumption, for which
+\[
+  \mathord{=}\ <_B\ \iso\ <_B\ \jump .
+\]
+Marker ruled out theories with uncountably many types over the empty set. Here we work on the small side of that division.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be countable, complete and $\omega$-stable. Suppose every finite tuple has finite $U$-rank over the empty set. Then exactly one of
+\[
+   \iso\ \leq_B\ \mathord{=}
+   \qquad\text{and}\qquad
+   \jump\ \leq_B\ \iso
+\]
+holds. It suffices that every nonorthogonality class containing an eventually nonisolated strongly regular type be nonorthogonal to some finite tuple of finite $U$-rank.
+\end{theorem}
+
+No uniform bound on the finite ranks is required. The second alternative is a lower bound and allows non-Borel isomorphism. In particular, a theory as in Gao's question, if $\omega$-stable, must have a class of the indicated kind orthogonal to \emph{every} tuple of finite $U$-rank. We leave the unrestricted questions open.
+
+\subsection{The criterion}
+
+Work in $T^{\mathrm{eq}}$ and put $C=\ac(\varnothing)$. Algebraic closure and finite tuples henceforth allow imaginaries. Passing to these sorts preserves the classification problem. On presentations one can enumerate each quotient by least representatives, and restriction to the original sorts reverses this operation up to isomorphism.
+
+A stationary type is \emph{regular} if it is nonalgebraic and orthogonal to all of its forking extensions. It is \emph{strongly regular} if it contains a formula such that every strong type containing the formula is either orthogonal to it or has the same global nonforking extension. An \emph{ENI type} is a strongly regular stationary type with a nonisolated restriction to some finite set on which it is based and stationary. We use $\Lambda$ for the collection of nonorthogonality classes containing such a type. If $\lambda\in\Lambda$, a set $B$ \emph{supports} $\lambda$ if a representative is nonorthogonal to $B$, written $\lambda\not\perp B$. This usage refers to nonorthogonality to a set, not to the ordering of regular types by depth.
+
+We consider the following hypothesis.
+\begin{equation}\tag{L}\label{least}
+\begin{gathered}
+\text{For each $\lambda\in\Lambda$ there is a finite tuple $e$ such that}\\
+ \lambda\not\perp B\quad\Longleftrightarrow\quad e\in\ac(B)
+ \qquad\text{for every set }B .
+\end{gathered}
+\end{equation}
+Here membership for a tuple means membership of every entry. The set $D_\lambda=\ac(e)$ is then unique. Call it the \emph{least support} of $\lambda$. A support $D_\lambda=C$ is constant. Write $\D$ for the collection of distinct nonconstant least supports. A point of $\D$ is an algebraically closed set, so two interalgebraic generators give just one point.
+
+\begin{theorem}\label{thm:criterion}
+Let $T$ be countable, complete and $\omega$-stable and assume \eqref{least}. Then $\iso$ is smooth precisely when all three conditions hold.
+\begin{enumerate}
+\item Every $D\in\D$ has $U$-rank one over $C$.
+\item Distinct members of $\D$ form an independent family over $C$.
+\item For every $D\in\D$, the set $\Lambda_D=\{\lambda:D_\lambda=D\}$ is finite.
+\end{enumerate}
+If any condition fails, $\jump\leq_B\iso$.
+\end{theorem}
+
+The rank of $D$ here is the rank of any finite generator over $C$. No finiteness condition is imposed on $\Lambda_C$ or on the number of orbits of points. A countably infinite list of dimensions fixed at the outset is quite different from such a list repeated independently at every point.
+
+The proof uses the dimension calculus of Bouscaren and Lascar \cite{bl} and Shelah, Harrington and Makkai \cite{shm}. In the proof of Vaught's conjecture in \cite[\S\S2--3]{shm}, restrictions on the number of models yield finiteness properties and a description by dimensions. At the present threshold there may already be continuum many models on the smooth side. We instead locate a least support by maximizing a conditional rank. Relative saturation then lets us prescribe numbers on selected supports while making every unselected dimension infinite. Minimal dependent sets recover the grouping of the selected supports. In the upper bound we use a maximal atomic model over all the points, in the spirit of \cite[\S3]{shm}.
+
+For the relation with depth, see Koerwien \cite{ko,ko2} and Laskowski and Shelah \cite{ls}. In particular, the latter prove Borel completeness under eni-DOP or eni-depth infinity in their terminology. Our argument does not require a choice of decomposition tree or an invariance theorem for such trees.
+
+\section{Least supports and their dimensions}
+
+\subsection{Facts about regular types}
+
+All sets lie in a sufficiently saturated and homogeneous monster $\mn$. We write $a\sind_B b$ for nonforking over $B$. For a stationary type $p$, the notation $p|A$ denotes restriction or nonforking extension when $p$ is viewed as a global nonforking type. Orthogonality to a set means orthogonality to all stationary types based there, allowing strong types. Nonorthogonality is an equivalence relation on stationary regular types. In particular, whether a set supports a class is independent of the representative.
+
+We recall the following facts to specify exactly what will be used. The general references are \cite[\S\S B--D]{mak} and \cite[\S1]{shm}. For the statements over models see also \cite[Fact 1.2 and Lemma 1.3]{ls}.
+\begin{enumerate}
+\item Types over models have finite bases of stationarity. Prime models over sets exist and are atomic. In the countable setting they are unique over the set. A countable atomic set over a countable base inside a model can be enlarged there to a countable atomic model over the base. If $P$ is prime over $M X$ with $M$ a model, then $X$ dominates $P$ over $M$. Thus $b\sind_M X$ implies $b\sind_M P$.
+\item A regular type nonorthogonal to a model $N$ has a strongly regular representative over $N$. If $p\in S(N)$ is strongly regular and $M\succeq N$ realizes a type nonorthogonal to $p$, then $M$ realizes $p$. In particular any proper elementary extension realizes a strongly regular type over the smaller model.
+\item For a stationary strongly regular $p$ based on $A\subseteq N\preccurlyeq M$, write $\dim(p|A,M)$ for the size of a maximal $A$-independent family of realizations in $M$. Then
+\begin{equation}\label{addition}
+\dim(p|A,M)=\dim(p|A,N)+\dim(p|N,M).
+\end{equation}
+If $I$ is such a basis in $N$, then $p|AI$ entails $p|N$. Nonorthogonal strongly regular types over the same model have equal dimension in every elementary extension. The property of being ENI is invariant among strongly regular representatives of one class. An ENI type based on a finite subset of a model prime over a finite tuple has finite dimension there.
+\item If $\lambda\not\perp B$ and $B\sind_A D$, then
+\begin{equation}\label{two}
+ \lambda\not\perp D\quad\Longrightarrow\quad\lambda\not\perp A .
+\end{equation}
+Moreover, every automorphism fixing $\ac(B)$ pointwise fixes the class $\lambda$. For \eqref{two} see \cite[Lemma 1.5]{shm}. For the second assertion use \cite[C.6]{mak}, as in \cite[Proposition 1.4]{shm}. Namely, independent copies of a finite base of a representative having the same strong type over $B$ give nonorthogonal types. An auxiliary independent copy removes the independence assumption.
+\item Suppose $p$ is strongly regular over a finite tuple $b$ containing $a$, and $p\not\perp a$. If $b'$ has the same strong type as $b$ over $a$ and $M$ contains both tuples, then
+\begin{equation}\label{bl}
+  \dim(p_b,M)=\dim(p_{b'},M)
+\end{equation}
+for the corresponding types over the two tuples. This is the dimension lemma of Bouscaren and Lascar, in the form of \cite[Proposition 1.4]{shm}.
+\end{enumerate}
+
+We will also use that in an $\omega$-stable theory a finite tuple has finite weight and that weights add on independent products \cite[Facts 3.1.20 and 3.1.22]{men}. In particular, if $n$ independent nonalgebraic tuples over $A$ all belong to $\ac(A b)$, then $\wt(b/A)\ge n$. Each of the $n$ tuples forks with $b$ over $A$.
+
+\subsection{A maximal rank gives a least support}
+
+The family of supports of a class is upward closed. Existence of a least algebraically closed member is more delicate. Two supports need not be independent over the intersection of their algebraic closures. We choose one support so that a canonical base belongs to every such intersection at once.
+
+\begin{proposition}\label{leastprop}
+Let $\lambda$ be a nonorthogonality class of regular types. Suppose $a$ is a finite tuple supporting $\lambda$ and that the set
+\[
+   \{U(a/B): B\text{ finite and }\lambda\not\perp B\}
+\]
+has a largest member. Then \eqref{least} holds for $\lambda$. In particular this is so if $U(a)<\omega$.
+\end{proposition}
+
+\begin{proof}
+Take a maximizing $B$ and let $E=\Cb(\stp(a/B))$, viewed as a set of imaginaries in $\ac(B)$. Fix any other finite support $D$. Choose
+\[
+ a'\equiv_{\ac(B)}a,\qquad a'\sind_B D .
+\]
+An automorphism over $\ac(B)$ taking $a$ to $a'$ fixes $\lambda$, so the inverse image of $D$ is a support. Consequently
+\[
+ U(a'/D)\ \leq\ U(a/B)
+       \ =\ U(a'/BD)\ \leq\ U(a'/D).
+\]
+In a superstable theory forking strictly lowers $U$-rank. Thus $a'\sind_D B$. The stationary type of $a'$ over $\ac(BD)$ extends that of $a$ over $\ac(B)$ without forking, and is also based over $\ac(D)$. Its canonical base is $E$, whence $E\subseteq\ac(D)$.
+
+By local character and the defining property of the canonical base, choose a finite tuple $e$ from $E$ with $a\sind_e B$. Both $a$ and $B$ support $\lambda$, so \eqref{two} shows that $e$ supports it. We have $e\in\ac(D)$ for every finite support $D$. Every supporting set contains a finite support, by finite local character applied to a type witnessing nonorthogonality. The reverse implication follows from invariance of orthogonality under algebraic closure.
+\end{proof}
+
+If every finite real tuple has finite $U$-rank, the same is true of imaginary tuples by taking real representatives. Each class has a finite support, for example any finite base of a representative. This proves the support assertion needed for Theorem~\ref{thm:main}.
+
+\subsection{Removing the contribution of the prime model}
+
+For a model $M$ write $\Lambda(M)=\{\lambda\in\Lambda:\lambda\not\perp M\}$. This is countable when $M$ is countable, by the existence of representatives over $M$. When $\lambda$ has least support $D$, the condition $\lambda\in\Lambda(M)$ says exactly that $D\subseteq M$.
+
+For $N\preccurlyeq M$ and $\lambda\in\Lambda(N)$ let
+\[
+  \delta_\lambda(M/N)=\dim(q,M)
+\]
+where $q$ is any strongly regular representative over $N$. This number is well defined. For $D=D_\lambda\subseteq M$ we want an absolute normalization. Choose $P\preccurlyeq M$ prime over $D$ and put
+\begin{equation}\label{intrinsic}
+   d_M(\lambda)=\delta_\lambda(M/P).
+\end{equation}
+
+\begin{lemma}\label{norm}
+The number in \eqref{intrinsic} is independent of $P$. It is invariant under transport of $(M,\lambda)$ by automorphisms. For $D_\lambda\subseteq N\preccurlyeq M$,
+\begin{equation}\label{relative}
+ d_M(\lambda)=d_N(\lambda)+\delta_\lambda(M/N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $D=\ac(e)$ and take two such models $P$ and $P'$. They are prime over $e$ as well, since $D$ is algebraic over $e$. Choose a strongly regular representative over $P$ and a finite base $b$ in $P$ containing $e$, large enough for stationarity and strong regularity. An isomorphism $P\longrightarrow P'$ over $D$ takes $b$ to a tuple $b'$ of the same strong type over $e$. It transports the representative to the same class by the stabilizer assertion above.
+
+By \eqref{bl} the dimensions over $b$ and $b'$ in $M$ agree. In \eqref{addition} the contributions from $P$ and $P'$ agree by the isomorphism, and they are finite by the ENI property. Cancelling this common finite integer proves independence of $P$. Invariance follows directly. Taking $P$ inside $N$ proves \eqref{relative}.
+\end{proof}
+
+A useful point about \eqref{intrinsic} is that its zero is the same for \emph{all} generators of $D$. Moving a generator around an infinite algebraic closure cannot shift the origin of the scale.
+
+\begin{lemma}\label{finite}
+Let $N$ be countable and atomic over $X$. Suppose $\lambda$ has least support $\ac(e)\subseteq N$ and $p$ is a strongly regular representative over a finite tuple $b$ in $N$ containing $e$. If $p$ is nonisolated over $b$ and
+\[
+       p\ \vdash\ p|bX,
+\]
+then $d_N(\lambda)<\omega$.
+\end{lemma}
+
+\begin{proof}
+The nonforking extension of a nonisolated type is nonisolated, by the open mapping theorem. Since $N$ is atomic also over $bX$, it omits $p|bX$ and hence $p$. Take $P\preccurlyeq N$ prime over $b$. We have $\delta_\lambda(N/P)=0$. Also $d_P(\lambda)$ is finite since $P$ is prime over a finite tuple. Now apply \eqref{relative}.
+\end{proof}
+
+Whenever $\lambda\in\Lambda(N)$ we can find a nonisolated finite restriction of a strongly regular representative inside $N$. Start with a finite base of stationarity and strong regularity. In a model prime over that base take a finite maximal independent set of realizations, possible by the ENI property. The nonforking extension over the enlarged tuple is omitted there, hence nonisolated. The tuple can be taken inside $N$. Further finite enlargements preserve nonisolation. This is the argument of \cite[Proposition 1.2]{shm}.
+
+\section{Filling the unmarked dimensions}
+
+The next construction has two requirements. It must keep a prescribed family of dimensions finite, and two choices of enumeration of the same data must give isomorphic outputs. Merely taking an extension with the right dimensions would meet only the first requirement. We give the details of the relative homogeneity that we use. No hypothesis about least supports is needed in the construction.
+
+\begin{proposition}\label{fill}
+Let $N$ be a countable model and $L\subseteq\Lambda(N)$ a countable family of distinct classes. For $k\in\omega^L$ there is a countable $M(k)\succeq N$ with the following properties.
+\begin{enumerate}
+\item $\delta_\lambda(M(k)/N)=k(\lambda)$ for $\lambda\in L$.
+\item If $\mu\in\Lambda(M(k))\setminus L$, then every strongly regular representative of $\mu$ over a finite base of stationarity in $M(k)$ has infinite dimension there.
+\item An isomorphism of input models carrying the marked classes and their values onto one another extends to an isomorphism of the outputs.
+\item For fixed $N$ and $L$ the construction can be made Borel in $k$.
+\end{enumerate}
+In (3) the classes over a model are transported by their representatives over that model.
+\end{proposition}
+
+\begin{proof}
+For $\lambda\in L$ choose a strongly regular $q_\lambda\in S(N)$ in that class. Take an independent family over $N$ consisting of $k(\lambda)$ realizations of each $q_\lambda$ and let $B$ be prime over $N$ and this family. For each $\lambda$ the chosen realizations form a basis in $B$. Indeed, a further independent realization would be independent of the entire family over $N$ by orthogonality, contradicting domination. Put $r_\lambda=q_\lambda|B$.
+
+We first describe a canonical extension $H$ of $B$ omitting every $r_\lambda$. Call an extension of $B$ admissible if it omits these types. A finite tuple $u$ in an extension can be put in an admissible model over $B$ exactly when
+\begin{equation}\label{admissible}
+           \tp(u/B)\perp r_\lambda\qquad(\lambda\in L).
+\end{equation}
+Necessity is the minimality of strongly regular types over models. For sufficiency, a model prime over $Bu$ works by orthogonality and domination. Here and below a representative for $r_\lambda$ may be changed to any strongly regular one in its class over $B$.
+
+Admissible models amalgamate over a common finite tuple $a$ as well as over $B$. To see this, identify copies of a model $P$ prime over $Ba$ in the two models, and make the resulting copies independent over $P$. Each omits every $r_\lambda|P$. In a model prime over their union these types are still omitted. Indeed, a realization of $r_\lambda$ would be independent of each model over $B$ by the basis property in Section~2. Over the first model the type of every finite tuple of the second is a nonforking extension of its type over $P$, orthogonal to $r_\lambda|P$ by admissibility. The putative realization would therefore be independent of the second model over the first. This contradicts domination by the union over the first model.
+
+Require $H$ to be admissible and to satisfy the following extension property. For every finite $a$ from $H$, realize over $Ba$ every extension to a finite tuple $ay$ whose \emph{joint} type over $B$ satisfies \eqref{admissible}. Each requirement can be met by the amalgamation just proved. There are countably many types over $B$ by $\omega$-stability. Iterating the construction and taking an elementary union gives $H$. Back-and-forth on finite tuples over $B$ proves uniqueness over $B$.
+
+Set $M(k)=H$. By omission and \eqref{addition}, the marked dimensions have their specified values. For an unmarked representative over a finite $b\subseteq H$, take its nonforking extension to $H$ and realize it in a prime extension of $H$. This extension is admissible. A realization of a forbidden type would have to be independent of $H$ over $B$ and then independent of the new generator over $H$ by orthogonality. Domination excludes it. Consequently the extension property, applied with $a$ containing $b$ and any previously chosen finite independent sequence, supplies one more independent realization inside $H$. This proves (2), including the case of a class first supported in $H$.
+
+For (3), first note a useful change of base. If
+\[
+ N\preccurlyeq B_0\preccurlyeq B,\qquad
+ \delta_\lambda(B_0/N)=k(\lambda)\quad(\lambda\in L),
+\]
+then $H$ has the same extension property over $B_0$, with the corresponding types $q_\lambda|B_0$ forbidden. In fact $H$ omits them by \eqref{addition} and finiteness of $k(\lambda)$. Amalgamate a proposed extension of a finite tuple with $H$ over $B_0$ and that tuple. The resulting model omits all $q_\lambda|B_0$, hence all $q_\lambda|B$. The property over $B$ now realizes the request in $H$.
+
+Given an input isomorphism, in the target prime extension take bases over the target input model for the images of the \emph{source} representatives. Their sizes are correct by equality of dimensions of nonorthogonal strongly regular types. Together they are independent by orthogonality. Take a submodel prime over the target input model and these bases. It plays the role of $B_0$ above and is isomorphic to the source $B$ over the given input isomorphism. The change of base and uniqueness extend this map to the outputs.
+
+We finish with the Borel details. We give them explicitly since an invariant existence assertion about countable extensions alone would not provide a reduction. All enumerations may use fixed data for $T$. Over a coded countable set with its complete diagram, the possible types of finite tuples form a Borel relation with countable sections. Consistency is tested on finite subsets and countability follows from $\omega$-stability. The Lusin--Novikov theorem \cite[Theorem 18.10]{kec} enumerates these sections by partial Borel functions. This also gives a Borel construction of a prime model over the set. Meet the existential requirements in order, choosing an isolated type of a witness over the current set whenever a witness is needed. Isolation can be tested against the enumeration. Isolated types are dense and the resulting construction is atomic.
+
+All tests on the type of a finite tuple over the empty set use a countable table, including tests with finite parameter tuples treated as extra variables. In particular, to find a finite stationary base for a type over a model one can search finite subsets, checking stationarity of the restriction and nonforking on each finite enlargement. Orthogonality of types over a model is then a test on the joint type of two finite bases with their specified restrictions. The same method constructs nonforking extensions. This proves Borelness of \eqref{admissible} and of the independent family and prime model $B$ in the first step.
+
+At a request over $Ba$ during the construction of $H$, let $J$ be the current countable model. Search the enumeration of types over $J$ for a type of $y$ with the prescribed joint type of $ay$ over $B$ and orthogonal to all $r_\lambda|J$. Amalgamation gives one, by taking the type over $J$ in an admissible amalgam. Realizing the chosen type and taking a prime extension preserves admissibility. A dovetailed enumeration of requests, with the old elements retained at each step, gives a Borel union. Finally enumerate the universe on $\omega$.
+\end{proof}
+
+For classes having a least support, Proposition~\ref{fill}(2) gives $d_{M(k)}(\mu)=\aleph_0$ for every unmarked class supported in $M(k)$. Indeed, use a representative over a model prime over the least support and subtract its finite initial dimension. Thus the following family can be read from the unexpanded output model $M$:
+\begin{equation}\label{visible}
+ \left\{\,\big(D_\lambda,d_M(\lambda)\big):
+ \lambda\in\Lambda(M),\ d_M(\lambda)<\omega\,\right\}.
+\end{equation}
+For our reductions it will suffice to take a set of pairs, even if a pair occurs with multiplicity. There are no extra finite labels coming from the completion.
+
+\section{Recovering a countable set of reals}
+
+We prove the lower bounds in Theorem~\ref{thm:criterion}. In fact each obstruction alone suffices, even if other classes have no least support. In that case restrict \eqref{visible} to the classes for which a least support exists. Proposition~\ref{fill}(2) still makes every unmarked label in that family infinite. Always repeat each input real infinitely often. Two sequences now have the same range exactly when a permutation of the row indices matches their entries. We will fix one countable model $N$ with a collection of marked classes. All dependence on the input is through their prescribed dimensions in Proposition~\ref{fill}.
+
+\subsection{Infinitely many classes at one point}
+
+Suppose $\Lambda_D$ is infinite for some $D\in\D$. Choose distinct $\lambda_i\in\Lambda_D$ for $i<\omega$. Let $(D_j)_{j<\omega}$ be independent copies of $D$ over $C$, each equipped with a fixed elementary identification with $D$ over $C$. These identifications transport the $\lambda_i$ to classes $\lambda_{ji}$, unambiguously since the pointwise stabilizer of $D$ fixes every one of them. The classes are all distinct. Take $N$ prime over $\bigcup_j D_j$. Every permutation of the indices $j$ extends, with the specified identifications, to an automorphism of $N$. This follows from stationarity over $C$ and primeness.
+
+For later use, observe the following general fact. Suppose $X$ is an independent family over $C$ of finite tuples and $N$ is prime over a set algebraic over $CX$ and containing $X$. Suppose $\mu\in\Lambda(N)$ is orthogonal to $C$. Then $d_N(\mu)$ is finite. To see this, choose a nonisolated finite restriction $p$ over $b$ in $N$ as in Lemma~\ref{finite}, including a generator of $D_\mu$. Enlarge $b$ by a finite $X_0\subseteq X$ such that the old tuple is independent of $X$ over $CX_0$. The remaining tuples, as a family over $bC$, have type nonforking over $C$. Since $p\perp C$, its restriction over the enlarged $b$ entails its extension over $bCX$. The model $N$ is atomic over $CX$, by transitivity of atomicity, so Lemma~\ref{finite} applies.
+
+Apply the observation to generators of the $D_j$. Write $h_i=d_N(\lambda_{ji})<\omega$, independent of $j$. Choose integers $m_i$ with
+\[
+  m_i\ge h_i,\qquad m_{i+1}>m_i+1.
+\]
+For a sequence of reals $x=(x_j)_{j<\omega}$, prescribe the final dimensions
+\[
+     d_M(\lambda_{ji})=m_i+x_j(i).
+\]
+Use $k(\lambda_{ji})=m_i+x_j(i)-h_i$ in Proposition~\ref{fill}. Every other class supported in the output has infinite dimension in our normalization. The set of finite labels attached to each $D_j$ gives back $x_j$, since the pairs $\{m_i,m_i+1\}$ are disjoint. Precisely the $D_j$ carry finite labels. Conversely, a permutation matching the input rows extends first to $N$ and then to the outputs by Proposition~\ref{fill}(3). This proves the required reduction.
+
+\subsection{Dependence as a means of grouping labels}
+
+For a family of distinct points, call a finite subfamily a \emph{circuit} if it is dependent over $C$ and every proper subfamily is independent over $C$. Use the equivalence relation generated by belonging to a common circuit. In what follows this relation is computed on the points carrying finite labels alone. A circuit cannot meet two parts of an independent partition of the family. Indeed, the portions in the different parts would be proper independent subfamilies, and their union would be independent.
+
+Here is the configuration from which we construct a row. Let $F$ be a finite tuple and let $e_1,\ldots,e_r$ generate points of $\D$, for some $r\ge1$. Suppose that
+\begin{align}
+ &e_1,\ldots,e_r\text{ are independent over } C,\qquad
+               e_t\notin\ac(F)\quad(1\le t\le r), \label{petal1}\\
+ &e_1\cdots e_r\nind_C F,\qquad
+       (e_t)_{t\in J}\sind_C F\quad(J\subsetneq\{1,\ldots,r\}).\label{petal2}
+\end{align}
+For $r=1$ these assertions say that the generator has a nonalgebraic forking extension. Thus any point of $U$-rank greater than one yields the configuration, by finite character. If all points have rank one and independence fails, take a circuit, put a generator of one point in $F$, and use the other generators for the $e_t$. Two distinct rank-one points are independent, since dependent rank-one tuples are interalgebraic. Hence no remaining generator belongs to $\ac(F)$, and minimality of the circuit gives \eqref{petal1}--\eqref{petal2}.
+
+For each $t$ choose $\lambda_t$ with least support $\ac(e_t)$. Include $e_t$ in a finite base $b_t$ of a nonisolated strongly regular representative $p_t$ for $\lambda_t$. Take a Morley sequence of the entire block
+\[
+       s=(e_1,\ldots,e_r,b_1,\ldots,b_r)
+\]
+over $\ac(F)$ in its indicated strong type. Write $s_i$ for its members, $u_i=(e_{i1},\ldots,e_{ir})$ for their generators, and $D_{it}=\ac(e_{it})$. All these points are distinct. Within a block this is independence, and between blocks it follows from independence over $\ac(F)$ and nonalgebraicity there.
+
+\begin{lemma}\label{connect}
+The family $\{D_{it}:i<\omega,\ 1\le t\le r\}$ has just one component under the equivalence relation generated by circuits.
+\end{lemma}
+
+\begin{proof}
+Some finite sequence of the $u_i$ is dependent over $C$. Otherwise $F$ would fork over $C$ with each member of an infinite independent family by \eqref{petal2}, contrary to finite weight. Let $\ell$ be the least number of blocks giving dependence. Then $\ell\ge2$, and every choice of $\ell$ blocks gives dependence by indiscernibility.
+
+The union of any $\ell$ blocks of points is a circuit. Indeed, after deleting one point the remaining proper portion of its block is independent of $F$ over $C$ by \eqref{petal2}. It is independent of all the other blocks over $\ac(F)$, so transitivity makes it independent of them over $C$. The other $\ell-1$ blocks together are independent by minimality and \eqref{petal1}. This proves the claim. Any two points can be included in a union of $\ell$ blocks.
+\end{proof}
+
+Now take countably many independent copies of the whole row $(F,(s_i)_{i<\omega})$ over $C$, with the same type over $C$. Use the index $j$ for rows and put $N$ prime over the union $X$ of the displayed tuples of all rows. The representatives based on $b_{jit}$ specify the marked classes $\lambda_{jit}$. Row permutations act on the marked data and extend to automorphisms of $N$. Within a row, finite permutations of the blocks also extend, since a Morley sequence in a stable theory is an indiscernible set.
+
+We check that
+\[
+       h_t=d_N(\lambda_{jit})<\omega .
+\]
+The independence of $i,j$ follows from the permutations just described. Enlarge $b_{jit}$ to the finite tuple $(F_j,s_{ji})$. The type of the rest of $X$ over this tuple does not fork over $\ac(F_j)$, with algebraic parameters added to the base. The selected class is orthogonal to $F_j$, since $e_{jit}\notin\ac(F_j)$. Consequently the chosen nonisolated type, extended without forking to $(F_j,s_{ji})$, entails its extension over $X$. This is exactly the hypothesis of Lemma~\ref{finite}.
+
+Let $h=\max_{1\le t\le r} h_t$. Give each of the $r$ points of block $i$ in row $j$ the same final label
+\[
+          d_M(\lambda_{jit})=h+2i+x_j(i)
+\]
+using Proposition~\ref{fill} with the corresponding increments. Only the displayed points bear finite labels. They split into components exactly by rows, by Lemma~\ref{connect} and independence between rows. Thus each component gives back its real from the set of labels on it. Every isomorphism preserves the points, their circuits and their labels, so it preserves the set of input reals. The converse follows from the row permutations and Proposition~\ref{fill}. This finishes the lower bound.
+
+\section{A model over its rank-one points}
+
+Assume from now on that all three conditions in Theorem~\ref{thm:criterion} hold. For a model $M$ let
+\[
+  \D(M)=\{D\in\D:D\subseteq M\},\qquad
+  A_M=C\cup\bigcup_{D\in\D(M)} D .
+\]
+Each point comes with the function $\lambda\mapsto d_M(\lambda)$ on its finite set $\Lambda_D$. The constant support has its own, possibly infinite, list of dimensions.
+
+An elementary bijection $A_M\to A_{M'}$ mapping points to points transports each class on these lists unambiguously. Indeed, two extensions to the monster agree on the support and hence have the same action on the class. Call the map label preserving if it preserves the dimensions on every list, including the constant one. We prove that these data suffice to recover $M$.
+
+\subsection{Detecting a new point}
+
+We first need a fact about interactions of a point with parameters of unrestricted rank. Suppose $e$ generates a point, and $e$ is algebraic over two independent tuples together. Could both tuples be needed? Copying the two tuples independently would then produce quadratically many distinct points from parameters of only linear weight.
+
+\begin{lemma}\label{grid}
+Let $e$ generate a point of $\D$, let $x\sind_C y$, and suppose $e\in\ac(Cxy)$. Then
+\[
+           e\in\ac(Cx)\quad\text{or}\quad e\in\ac(Cy).
+\]
+In particular, if $P\preccurlyeq M$ contains $A_M$, the type over $P$ of any finite tuple of $M$ is orthogonal to every point type $\tp(e/C)$.
+\end{lemma}
+
+\begin{proof}
+We can take $x,y$ finite. Suppose neither alternative holds. Take an independent family of $n$ copies $x_i$ and $n$ copies $y_j$ over $C$. By stationarity each pair has the original type. Choose $e_{ij}$ such that
+\[
+        x_i y_j e_{ij}\equiv_C x y e .
+\]
+Each $e_{ij}$ is algebraic over its row and column parameters together and has rank one over either of them alone. Entries in a common row are independent over the row parameter by algebraicity and independence of the column parameters. As each entry is independent of the row parameter over $C$, the entries are pairwise independent over $C$. The same holds within a column. Entries in different rows and different columns have independent parameter sets.
+
+The $n^2$ entries therefore generate distinct points. By condition (2) they form an independent family over $C$. All lie in the algebraic closure of the parameters, so
+\[
+         n^2 \le n\big(\wt(x/C)+\wt(y/C)\big),
+\]
+a contradiction for large $n$.
+
+For the last assertion suppose $a$ is a finite tuple from $M$ and $\tp(a/P)$ is nonorthogonal to $\tp(e/C)$. After an automorphism over $P$, take $B\supseteq P$, $a\sind_P B$, and a generator $e'$ realizing the nonforking extension of $\tp(e/C)$ to $B$ which forks with $a$ over $B$. As the rank is one, $e'\in\ac(Ba)\setminus\ac(B)$.
+
+Any finite family of distinct points individually independent of $P$ over $C$ is independent over $P$. Otherwise take a minimal counterexample, let $z$ be one generator and let $v$ collect the others. By minimality and transitivity $v\sind_C P$. Rank one gives $z\in\ac(Pv)$, while $z\notin\ac(P)$ and $z\notin\ac(Cv)$. This contradicts the first part.
+
+We may therefore repeat the grid proof over $P$ for the nonforking extension of the point type. Pairwise independence over $P$ yields distinct points, and the preceding paragraph gives joint independence over $P$. Apply this version to $a$ and a finite tuple from $B$ witnessing algebraicity of $e'$ over $Ba$. It gives $e'\in\ac(Pa)\subseteq M$. Its point must then lie in $P$, contradicting $e'\notin\ac(B)$.
+\end{proof}
+
+\subsection{Two atomic extensions}
+
+For clarity we spell out the atomicity argument. A set $X$ is essentially finite for a stationary type $p$ if for every finite base $b$ of stationarity there is finite $X_0\subseteq X$ such that $p|bX_0$ entails $p|bX$. We use two lemmas of Laskowski and Shelah \cite[Lemmas 1.5(1) and 1.21]{ls}.
+\begin{enumerate}
+\item If $p\perp B$ and $I$ is an independent family of finite tuples over $B$, then $BI$ is essentially finite for $p$.
+\item If $R$ is atomic over $X$, $p$ is a stationary regular type over $R$ which is not eventually nonisolated, and $X$ is essentially finite for $p$, then adjoining a realization of $p$ preserves atomicity over $X$.
+\end{enumerate}
+For the second assertion, enlarge a given finite tuple in $R$ to include a finite base for $p$, then add the finite subset of $X$ given by essential finiteness. The restriction of $p$ over these finite data is isolated, and it determines the type over the same data and $X$. This is the only use of the negative isolation assumption.
+
+\begin{lemma}\label{pointfinite}
+If $p$ is based in $M$ and orthogonal to every point type over $C$, then $A_M$ is essentially finite for $p$.
+\end{lemma}
+
+\begin{proof}
+Choose one finite generator for each point of $\D(M)$ and collect them in $J$. For a finite base $b$ choose finite $J_0\subseteq J$ with $b\sind_{CJ_0} J$. The remaining generators are independent over $CbJ_0$, and their types there are the nonforking extensions of their point types. Orthogonality thus gives
+\[
+            p|bJ_0\ \vdash\ p|bCJ.
+\]
+Here adjoining the algebraic set $C$ costs nothing by stationarity. More explicitly, a realization over $bJ_0$ is independent of the remaining generators one at a time over the enlarged base, by orthogonality to their nonforking extensions. It stays independent upon passing to algebraic closure. Since $A_M\subseteq\ac(CJ)$, this proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{complete}
+A label-preserving elementary bijection of the sets $A_M$ and $A_{M'}$ matching their points extends to an isomorphism of countable models.
+\end{proposition}
+
+\begin{proof}
+Choose $P\preccurlyeq M$ maximal atomic over $A_M$ inside $M$. Such a model exists by taking unions of chains. By Lemma~\ref{grid}, every strongly regular type over $P$ realized in $M$ is orthogonal to every point type. By Lemma~\ref{pointfinite} and maximality it must be ENI. Indeed, in the other case one could adjoin a realization, preserve atomicity over $A_M$, and enlarge the resulting atomic set to an atomic model inside $M$.
+
+If $\lambda\in\Lambda(P)$ is orthogonal to every point type, then
+\begin{equation}\label{finiteatom}
+                   d_P(\lambda)<\omega .
+\end{equation}
+To prove this, choose a nonisolated finite restriction in $P$ including a generator for $D_\lambda$. Enlarge the finite base by the finite part of $A_M$ from Lemma~\ref{pointfinite}. Lemma~\ref{finite}, with $X=A_M$, gives \eqref{finiteatom}.
+
+Choose $P'$ in $M'$ in the same way. The given map extends to an isomorphism $f:P\to P'$ by atomicity. It transports the classes over $P$ to those over $P'$. Their least supports lie in $A_M$ and $A_{M'}$, respectively, so the labels are matched. For every $\lambda\in\Lambda(P)$ we have
+\begin{equation}\label{same}
+       \delta_\lambda(M/P)=\delta_{f\lambda}(M'/P').
+\end{equation}
+If $\lambda$ is nonorthogonal to a point type, both sides are zero by Lemma~\ref{grid}. In all other cases use \eqref{relative} to subtract the matching finite values $d_P(\lambda)=d_{P'}(f\lambda)$ from the matching labels. Finiteness in \eqref{finiteatom} is essential even for countable models, since addition of $\aleph_0$ would hide the entire remaining dimension.
+
+For each $\lambda\in\Lambda(P)$ take a strongly regular representative over $P$ and a basis of its realizations in $M$. Let $I$ be the union of these bases. It is independent over $P$ by orthogonality. In $M'$ use the images of the chosen types and form $I'$ in the same way. By \eqref{same} and stationarity we can extend $f$ to an elementary bijection $PI\to P'I'$.
+
+It remains to prove that $M$ is atomic over $PI$. Let $Q\preccurlyeq M$ be maximal atomic over $PI$. If $Q\ne M$, take a strongly regular type $q$ over $Q$ realized in $M$. If $q\not\perp P$, choose a strongly regular $r$ over $P$ nonorthogonal to $q$. Then $r|Q$ is realized in $M$ by minimality over $Q$. Thus $r$ is ENI by the first paragraph. The chosen strongly regular representative of its class, extended to $Q$, must likewise be realized in $M$. This contradicts the inclusion in $Q$ of its full basis. Hence $q\perp P$.
+
+If $q$ is ENI, its least support lies in $Q$, hence in $A_M\subseteq P$, contradicting $q\perp P$. Otherwise $PI$ is essentially finite for $q$ by the first atomicity fact above. The second fact now contradicts maximality of $Q$. Thus $Q=M$. The same holds on the other side, so atomicity extends the elementary bijection to the required isomorphism.
+\end{proof}
+
+\section{A smooth complete invariant}
+
+We finish the proof by coding the data of Proposition~\ref{complete}. For the moment identify the copy of $C$ in each model with one fixed copy, and require maps to fix it pointwise.
+
+\subsection{Point labels over the algebraic constants}
+
+For $D\in\D(M)$ regard $(D,d_M|_{\Lambda_D})$ up to elementary maps fixing $C$ and transporting the finitely many classes and their labels. There are only countably many possibilities. Indeed, generators are finite tuples, there are only countably many types over $C$, and each generator has a finite list of classes to label with elements of $\omega\cup\{\aleph_0\}$. Write $\A$ for this countable set of possibilities. Record
+\begin{equation}\label{record}
+  \left(\ (d_M(\lambda))_{\lambda\in\Lambda_C},
+         \quad
+         (\#\{D\in\D(M): (D,d_M|_{\Lambda_D})\text{ has type }\alpha\})_{\alpha\in\A}
+  \right).
+\end{equation}
+The index set $\Lambda_C$ is countable, by taking representatives over a countable prime model.
+
+Equality of the records gives a bijection of the points together with matching elementary maps on the individual points. By independence over $C$ and stationarity, the union of these maps is elementary. Their only overlaps are on $C$. The first list handles the classes supported on $C$. Proposition~\ref{complete} now proves completeness of the record over $C$.
+
+There are two reasons to retain the action on labels in defining $\A$. Even generators of the same type may list the classes at a point in different orders. Also the algebraic constants at different points must be identified by a single map. Independent permutations of the constants at the different points could give the wrong invariant.
+
+\subsection{Borel evaluation of the record}
+
+The following finite descriptions give a direct verification of measurability. Types of finite tuples over $C$ have finite orbits under $G=\Aut(C)$, where automorphisms here are partial elementary permutations. Indeed $G$ is a compact metrizable group in the pointwise topology, since each element has finite orbit and elementarity is closed. Its orbit on a type is compact and countable by $\omega$-stability. A countable compact metrizable homogeneous space is finite, by the Baire category theorem. In particular these type stabilizers are open. The same argument works over the algebraic closure of any finite tuple.
+
+In a coded model the copy of $C$ is given by a Borel enumeration of algebraic elements. Identify it with the fixed copy by successive elementary choices. Each finite elementary match extends to a full identification by homogeneity in the monster. Types over this identified $C$ can be tested formula by formula. The property that a finite tuple generates a point is a table on the countable collection of tuple types over the empty set. Enumerate the generating tuples and use the first in each interalgebraicity class to enumerate the distinct points.
+
+Here is a way to evaluate a label without making any Borel choice of a countable prime submodel of $M$. For a point generator $e$ fix in a model $P_e$ prime over $e$ one finite base $b_i$ containing $e$ for a strongly regular representative $p_i$ of each of its classes. Take the joint tuple $b=(e,(b_i)_i)$, using a fixed order of the finite list. Make these choices once for each possible type of generator over the empty set, with a reference realization $e$. For a generator $e'$ of this type in $M$, search for a tuple $b'$ in $M$ realizing the same joint type over the empty set, with $e$ replaced by $e'$. Such a tuple exists by primeness. The transport sends the list bijectively onto the classes at $\ac(e')$.
+
+For each $i$ let $c_i=\dim(p_i,P_e)$, a fixed finite integer. Then the label of the transported class is
+\begin{equation}\label{read}
+             \dim((p_i)_{b'_i},M)-c_i,
+\end{equation}
+where subtraction of a finite number from $\aleph_0$ leaves $\aleph_0$. To justify this for an arbitrary successful search, transport $P_e$ first to the monster by an automorphism taking $b$ to $b'$. Its image is prime over $\ac(e')$ and can be embedded in $M$ over $\ac(e')$. The image of $b'_i$ under this embedding has the same strong type over $e'$ as $b'_i$. Formula \eqref{bl} and the addition law give \eqref{read}. Finite lower bounds on the dimension in \eqref{read} are tested by searching for finite independent tuples of realizations, a Borel test.
+
+The type of $b'$ over the identified $C$, together with these numbers, determines the member of $\A$ by a countable table. For constant classes one uses a finite base in a prime model for each class separately, with the type of the base over $C$ specified. All models contain such a copy, and \eqref{read} works with the empty generator. This proves that \eqref{record} is Borel.
+
+\subsection{Forgetting the identification}
+
+The group $G$ acts by permutations of the two index sets in \eqref{record}. Each constant class is fixed by the stabilizer of the type over $C$ of a finite base in a prime model. Each member of $\A$ is fixed by the stabilizer of the joint type over $C$ of a finite tuple listing its generator and the representative bases. Both stabilizers are open by the preceding argument. Thus $G$ acts continuously on the product of the countable discrete coordinate spaces in \eqref{record}.
+
+Two models are isomorphic exactly when their records have the same $G$-orbit. One direction is invariance, and in the other direction we change one identification of $C$ and use completeness over $C$. An orbit is compact and is determined by the basic open sets it meets. Whether it meets a given basic open set can be tested on a fixed countable dense subset of $G$. The resulting sequence of bits is a Borel complete invariant. This proves smoothness and finishes Theorem~\ref{thm:criterion}. Proposition~\ref{leastprop} gives Theorem~\ref{thm:main}. The alternatives are disjoint since $\jump$ is nonsmooth \cite{fs}.
+
+\section{Examples and the remaining case}
+
+\subsection{Both sides of the dichotomy}
+
+Consider an infinite pure set $I$ with a disjoint infinite fiber over each $i\in I$. Equip each fiber with a distinguished sequence of pairwise distinct elements given by sections of the projection. Work in the complete theory with no additional structure. A countable fiber is determined by the number of elements outside its distinguished sequence. Consequently a countable model is determined by the multiplicities of these numbers.
+
+Now use countably many separate fiber sorts over $I$, each with its own sections. At one $i$ we can read a sequence of cardinalities. Giving each real infinitely many copies and using just the values zero and one in its fibers gives a reduction of $\jump$. Conversely, list the label sequences, tagging the $n$th occurrence of a sequence by $n$. Equality of the resulting countable sets of tagged reals detects isomorphism. Both theories are $\omega$-stable with finite $U$-rank on finite tuples. For instance, over an algebraically closed parameter set a new element is described by its projection, its sort, and either its section or avoidance of the listed sections and named elements. The projection and each fiber are strongly minimal in their respective sorts. This also follows by back-and-forth in saturated models. Thus the lower bound in Theorem~\ref{thm:main} can be exact.
+
+\subsection{Why the support hypothesis needs a proof}
+
+Here is an $\omega$-stable example in which \eqref{least} fails even though isomorphism is smooth. Start with the loopless unary function of \cite[Example 11]{old}. Thus $f:X\to X$ has infinitely many preimages at every vertex and no finite cycles. Two vertices lie in the same component if their forward orbits meet. Add infinite fibers $Y_x$ with a projection onto $X$ and pairwise distinct sections $s_n$ as in the first example. Add a function $h$ taking each $Y_x$ bijectively to $Y_{f(x)}$, with
+\[
+                    h(s_n(x))=s_n(f(x)).
+\]
+Require no further structure. There is a unique transport along any path in a component, since the underlying undirected graph is a tree.
+
+For completeness, a back-and-forth description in saturated models is as follows. Close the named vertices under forward iteration. For the named fiber elements keep their transported values at all these vertices in their respective components, as well as the sections. To add a vertex, specify either the first meeting of its forward orbit with this closed set or that it belongs to a fresh component. The required finite branch can be chosen by infinite branching and saturation. For a fiber element first add its projection, then take a specified transported value or a fresh value. These choices extend the correspondence, and there are only countably many choices over a countable set. This proves completeness and $\omega$-stability. In countable models each component of the vertex sort has the same isomorphism type. Match two forward rays and then the infinitely branching trees off the rays. Within a component any bijection of one fiber respecting the sections extends by transport. The numbers of components of each possible residual fiber size thus give a smooth invariant. They are Borel since meeting of forward orbits is a countable disjunction.
+
+Fix a vertex $x$. The generic of $Y_x$ is strongly regular and nonisolated over $x$. Its class $\lambda$ is supported by $f^n(x)$ for every $n$, by transport. Generics of fibers in different components are orthogonal, as the back-and-forth description shows even after adjoining common parameters. Hence $\lambda\perp C$. Indeed, an independent copy of $x$ of the same strong type over the empty set has a disjoint forward orbit, whereas a class supported by $C$ would be fixed by the map to that copy.
+
+We claim that
+\[
+                \bigcap_{n<\omega}\ac(f^n(x))=C
+\]
+even in the imaginary sorts. Take $z$ in the intersection and a formula $\theta(z,x)$ witnessing algebraicity over $x$. For each $n>0$ there is a vertex $y_n$ whose ray first meets that of $x$ at distance $n$ on both rays, with $y_n\equiv_{\ac(f^n(x))}x$. To see this, choose infinitely many length-$n$ branches entering $f^n(x)$ through distinct immediate predecessors. Their starting vertices have the same type over $f^n(x)$ and only finitely many strong types there. Take two with the same strong type and send the first to $x$ over $f^n(x)$. This gives $y_n$ as claimed. In particular $\theta(z,y_n)$ holds.
+
+By compactness there is a $y$ with $\theta(z,y)$, of the same type as $x$, whose orbit never meets that of $x$. Such a pair is independent. A nonforking copy has disjoint orbit since no forward iterate is algebraic over the empty set, and all pairs with disjoint orbits have the same type. Thus $z\in\ac(x)\cap\ac(y)=C$, proving the claim. No least support for $\lambda$ exists. In this example a component can be detected from any of its vertices, yet there is no algebraic parameter common to them that supports the fiber type.
+
+The maximization argument gives a restriction on any remaining $\omega$-stable counterexample to Marker's question. It would have a class $\lambda\in\Lambda$ such that for every finite support $a$ of $\lambda$ the set of ranks
+\[
+          \{U(a/B):B\text{ finite},\ \lambda\not\perp B\}
+\]
+has no maximum. The obstruction is already visible at the level of a single class. A general proof would have to handle the case where its common algebraic parameters no longer support it.
+
+\section*{Acknowledgment}
+Zirun Nie set the research program on open problems in mathematical logic and asked for close comparison with the original questions. Astra, an OpenAI Codex assistant, selected this problem, developed the arguments, checked the proof and the literature, wrote the manuscript and ran the accompanying finite tests. These test the recovery of labels and components in small examples. The general arguments are proved in the text.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{1bp}
+\bibitem{ty}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu and H. Zhang,
+\href{https://arxiv.org/pdf/2608.26628v2\#page=13}{Open problems in mathematical logic},
+arXiv:2608.26628v2 (2026), S. Gao, Problem 11.1, p.~13.
+
+\bibitem{bl}
+E. Bouscaren and D. Lascar, Countable models of nonmultidimensional $\aleph_0$-stable theories, \emph{J. Symbolic Logic} \textbf{48} (1983), 197--205.
+
+\bibitem{fs}
+H. Friedman and L. Stanley, A Borel reducibility theory for classes of countable structures, \emph{J. Symbolic Logic} \textbf{54} (1989), 894--914.
+
+\bibitem{kec}
+A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+
+\bibitem{ko}
+M. Koerwien, \href{https://doi.org/10.1215/00294527-2009-016}{Comparing Borel reducibility and depth of an $\omega$-stable theory}, \emph{Notre Dame J. Formal Logic} \textbf{50} (2009), 365--380.
+
+\bibitem{ko2}
+M. Koerwien, A complicated $\omega$-stable depth 2 theory, \emph{J. Symbolic Logic} \textbf{76} (2011), 47--65.
+
+\bibitem{old}
+M. C. Laskowski, \href{https://math.umd.edu/~laskow/Pubs/os.pdf}{An old friend revisited: Countable models of $\omega$-stable theories}, \emph{Notre Dame J. Formal Logic} \textbf{48} (2007), 133--141.
+
+\bibitem{ls}
+M. C. Laskowski and S. Shelah, \href{https://doi.org/10.4064/fm229-1-1}{Borel completeness of some $\aleph_0$-stable theories}, \emph{Fund. Math.} \textbf{229} (2015), 1--46.
+
+\bibitem{mak}
+M. Makkai, A survey of basic stability theory, with particular emphasis on orthogonality and regular types, \emph{Israel J. Math.} \textbf{49} (1984), 181--238.
+
+\bibitem{mar}
+D. Marker, \href{https://homepages.math.uic.edu/~marker/marker-bci.pdf}{The Borel complexity of isomorphism for theories with many types}, \emph{Notre Dame J. Formal Logic} \textbf{48} (2007), 93--97. See the problem after Corollary 2.10.
+
+\bibitem{men}
+R. Mennuni, \href{https://etheses.whiterose.ac.uk/id/eprint/26807/1/Mennuni_R_Mathematics_PhD_2020.pdf}{\emph{Invariant Types in Model Theory}}, Ph.D. thesis, University of Leeds, 2020, \S3.1.
+
+\bibitem{shm}
+S. Shelah, L. Harrington and M. Makkai, \href{https://shelah.logic.at/files/95409/158.pdf}{A proof of Vaught's conjecture for $\omega$-stable theories}, \emph{Israel J. Math.} \textbf{49} (1984), 259--280.
+\end{thebibliography}
+\end{document}

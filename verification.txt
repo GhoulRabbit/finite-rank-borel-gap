@@ -1,0 +1,6 @@
+subspace layouts 23
+subsets classified 300176
+minimal dependent sets 234
+two-row words decoded 26432
+one-point dimension assignments 32768
+negative control: ungrouped labels collide as expected
