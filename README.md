@@ -46,4 +46,4 @@ Zirun Nie set the research program on open problems in mathematical logic and as
 
 Zirun Nie. The first Borel jump for countable models of finite rank. Preprint, version 2.0, 15 December 2026. https://ghoulrabbit.github.io/finite-rank-borel-gap/
 
-PDF SHA-256 e7c8b66b3e6d57872b538f1a878b1cafdcfb5dc18916aa3d6237d7129c78a783
+PDF SHA-256 106c9489fb0b00b525580e40406001581df67c6986bf20d1d0017f3b2d928c69
