@@ -40,7 +40,7 @@
 \noindent\textbf{Abstract.}
 For a countable $\omega$-stable theory in which every finite tuple has finite $U$-rank, isomorphism of countable models is either smooth or at least as complex, under Borel reducibility, as equality of countable sets of reals. We give a criterion distinguishing the two cases. Each nonorthogonality class containing an eventually nonisolated strongly regular type has a least algebraically closed support. We measure its dimension above a model prime over this support. Dependence among distinct nonconstant supports, rank greater than one, or infinite multiplicity at a single nonconstant support permits the coding of arbitrary countable sets of reals. In the remaining case a countable list of multiplicities, up to a compact group action, classifies the models. The dichotomy extends to arbitrary countable $\omega$-stable theories with finitely generated least supports. For the coding by dependent points we determine all minimal dependent sets and the exact complexity of the resulting families. A finite choice of at least two dimension values gives equality of reals. A countably infinite choice gives equality of countable sets of reals.
 
-\section{A gap in the possible isomorphism relations}
+\section{A dichotomy for isomorphism of countable models}
 
 Suppose that each point of a countable set carries a natural number. Up to a permutation of the points, the labels can be recorded by one sequence of multiplicities. Now let each point carry a sequence of natural numbers. The same instruction, to count the occurrences of each label, asks for a countably supported function on a space of reals. Even its support can carry the first Friedman--Stanley jump.
 
@@ -71,7 +71,7 @@ holds. It suffices that every nonorthogonality class containing an eventually no
 
 No uniform bound on the finite ranks is required. The second alternative is a lower bound and allows non-Borel isomorphism. In particular, a theory as in Gao's question, if $\omega$-stable, must have a class of the indicated kind orthogonal to \emph{every} tuple of finite $U$-rank. We leave the unrestricted questions open.
 
-\subsection{The criterion}
+\subsection{The smoothness criterion}
 
 Work in $T^{\mathrm{eq}}$ and put $C=\ac(\varnothing)$. Algebraic closure and finite tuples henceforth allow imaginaries. Passing to these sorts preserves the classification problem. On presentations one can enumerate each quotient by least representatives, and restriction to the original sorts reverses this operation up to isomorphism.
 
@@ -335,7 +335,7 @@ Put $h=\max_{1\le t\le r}h_t$. With the repetitions of the input understood, use
 \]
 The final dimension at each point of $B_{ji}$ is $h+2i+x_j(i)$. By Proposition~\ref{fill} and \eqref{relative}, these are precisely the points carrying finite labels. Lemma~\ref{connect} recovers the rows from their circuits. The set of labels in each row recovers $x_j$, since exactly one of $h+2i$ and $h+2i+1$ occurs for each $i$. Thus isomorphism preserves the range of the input. Conversely, for equal ranges a matching of rows lifts first to $N$ and then, by Proposition~\ref{fill}(3), to the outputs. The increments depend continuously on the input, and the filling is Borel. This proves the lower bound.
 
-\subsection{How many dimension values are needed?}
+\subsection{Bounds on the number of dimension values}
 
 The preceding construction used infinitely many different finite dimensions. Two values already give continuum many isomorphism types in the same configuration. Their classification, however, admits a single real as a complete invariant.
 
@@ -512,7 +512,7 @@ where subtraction of a finite number from $\aleph_0$ leaves $\aleph_0$. To justi
 
 The type of $b'$ over the identified $C$, together with these numbers, determines the member of $\A$ by a countable table. For constant classes one uses a finite base in a prime model for each class separately, with the type of the base over $C$ specified. All models contain such a copy, and \eqref{read} works with the empty generator. This proves that \eqref{record} is Borel.
 
-\subsection{Forgetting the identification}
+\subsection{Removal of the chosen identification}
 
 The group $G$ acts by permutations of the two index sets in \eqref{record}. Each constant class is fixed by the stabilizer of the type over $C$ of a finite base in a prime model. Each member of $\A$ is fixed by the stabilizer of the joint type over $C$ of a finite tuple listing its generator and the representative bases. Both stabilizers are open by the preceding argument. Thus $G$ acts continuously on the product of the countable discrete coordinate spaces in \eqref{record}.
 
@@ -526,7 +526,7 @@ Consider an infinite pure set $I$ with a disjoint infinite fiber over each $i\in
 
 Now use countably many separate fiber sorts over $I$, each with its own sections. At one $i$ we can read a sequence of cardinalities. Giving each real infinitely many copies and using just the values zero and one in its fibers gives a reduction of $\jump$. Conversely, list the label sequences, tagging the $n$th occurrence of a sequence by $n$. Equality of the resulting countable sets of tagged reals detects isomorphism. Both theories are $\omega$-stable with finite $U$-rank on finite tuples. For instance, over an algebraically closed parameter set a new element is described by its projection, its sort, and either its section or avoidance of the listed sections and named elements. The projection and each fiber are strongly minimal in their respective sorts. This also follows by back-and-forth in saturated models. Thus the lower bound in Theorem~\ref{thm:main} can be exact.
 
-\subsection{Why the support hypothesis needs a proof}
+\subsection{Failure of the least support condition in a smooth example}
 
 Here is an $\omega$-stable example in which \eqref{least} fails even though isomorphism is smooth. Start with the loopless unary function of \cite[Example 11]{old}. Thus $f:X\to X$ has infinitely many preimages at every vertex and no finite cycles. Two vertices lie in the same component if their forward orbits meet. Add infinite fibers $Y_x$ with a projection onto $X$ and pairwise distinct sections $s_n$ as in the first example. Add a function $h$ taking each $Y_x$ bijectively to $Y_{f(x)}$, with
 \[
@@ -559,7 +559,7 @@ The \href{https://github.com/GhoulRabbit/finite-rank-borel-gap/tree/v2.0/lean}{a
 For maps into models the formal statements take as inputs a Borel filling, its dimension values and coverage of the visible points, transport of those points by isomorphisms, and lifting of the indicated permutations. They deduce the reductions and Corollary~\ref{actual} from these inputs. The arguments supplying them from stability theory, including Sections~2 and~3, the construction of the Morley sequences and the proofs on the smooth side, are given in the text.
 
 \section*{Acknowledgment}
-Zirun Nie set the research program on open problems in mathematical logic and asked for a comparison with the original questions and a formal check of the coding argument. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs, checked the literature, wrote and revised the manuscript, and wrote and ran the Lean proofs and the finite tests.
+I set the research program on open problems in mathematical logic and asked for a comparison with the original questions and a formal check of the coding argument. Astra, an AI assistant from OpenAI, selected the problem, developed the proofs, checked the literature, wrote and revised the manuscript, and wrote and ran the Lean proofs and the finite tests.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}
