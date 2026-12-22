@@ -22,7 +22,7 @@ These files isolate the two Borel reductions of Section 4 and the classification
 11. [Families](Families.lean) proves Corollary 4.3 under the filling hypotheses. In addition to row permutations, `Rows.Filling` allows independent block permutations in each row, all fixing individual position indices. The proof subtracts the initial dimension separately at each position. `relation_iff` identifies the pullback relation on arrays exactly, and `one_color`, `finite_palette` and `infinite_palette` give its complexity. The image in a space of models need not be assumed Borel.
 12. [Examples](Examples.lean) constructs witnesses for the abstract independence hypotheses for every positive block size and every threshold at least two. It also instantiates the filling and the single-point interface in spaces of colorings or label sets. These examples concern the abstract structures.
 
-## What remains in the paper
+## Model-theoretic arguments in the paper
 
 The model-theoretic inputs are proved or cited in the paper. They include the rank and weight facts, the existence of the Morley sequences and independent rows, extension over prime models, the dimension calculation, the Borel filling and its lifting property, and intrinsic visibility of the marked supports. Lean does not develop forking, ENI types, or the arguments yielding least supports and the smooth upper bound for all models. Theorems 1.1 and 1.2 as statements about complete theories are outside this formalization.
 
