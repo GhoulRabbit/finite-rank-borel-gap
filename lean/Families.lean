@@ -51,7 +51,7 @@ def relation (d : A → ℕ) (x y : ArrayOf A) : Prop :=
 theorem family_measurable [MeasurableSpace A] [MeasurableSingletonClass A]
     [Countable A] (d : A → ℕ) : Measurable (L.family d) := by
   apply L.measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro u
   have a := measurable_of_countable (fun v : A => largest L.h + d v - L.h u.2.2)
   exact a.comp ((measurable_pi_apply u.2.1).comp (measurable_pi_apply u.1))

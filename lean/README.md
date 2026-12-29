@@ -1,6 +1,6 @@
 # Section 4 of The first Borel jump for countable models of finite rank
 
-[Paper, version 2.0](../paper.pdf) · [Verification record](verification.txt) · [Verification program](verify.py)
+[Paper, version 2.0](../paper.pdf) · [Verification record](verification-4.37.1.json) · [Verification program](verify-4.37.1.py)
 
 These files isolate the two Borel reductions of Section 4 and the classification of families obtained by varying the number of allowed dimensions. The input space consists of sequences of binary reals, with equivalence given by equality of ranges. All spaces of countable arrays use product measurable structures. The files prove measurability of the reductions as well as both implications for equivalence.
 
@@ -26,14 +26,28 @@ These files isolate the two Borel reductions of Section 4 and the classification
 
 The model-theoretic inputs are proved or cited in the paper. They include the rank and weight facts, the existence of the Morley sequences and independent rows, extension over prime models, the dimension calculation, the Borel filling and its lifting property, and intrinsic visibility of the marked supports. Lean does not develop forking, ENI types, or the arguments yielding least supports and the smooth upper bound for all models. Theorems 1.1 and 1.2 as statements about complete theories are outside this formalization.
 
-## Reproduction
+The [finite test program](../verify.py) uses the Python standard library and runs separately from the repository root.
 
-Use Lean 4.19.0, Lake, the exact mathlib revision in [lakefile.toml](lakefile.toml) and Python 3.10 or later. From this directory run
+## Lean 4.37.1
+
+13 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 3 declarations now depend on `Classical.choice`.
+
+* `Rows.Supports.high_seed`
+* `Rows.even_spaced`
+* `Rows.unmap`
+
+123 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 1 --report rerun.txt
+python verify-4.37.1.py
 ```
 
-The program rebuilds all 13 local modules in an empty object directory using two Lean threads per process. It treats warnings as errors and compares the axiom reports with all 126 named proofs. The only allowed dependencies are `propext`, `Classical.choice` and `Quot.sound`. The report records the compiler, source hashes and dependencies per theorem. A different platform or checkout line ending may change the header or source hashes. The separate [finite test program](../verify.py) uses the Python standard library and can be run from the repository root.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-rank-borel-gap/tree/d988b4e4c416ae6454fc0bca7ba12dc04aa1c3ad).

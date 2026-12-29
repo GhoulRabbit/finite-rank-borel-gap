@@ -32,10 +32,10 @@ theorem hits_measurable [MeasurableSpace X] {s : X → ℕ → A} {b : X → A}
     (h : ∀ i, MeasurableSet {x | s x i = b x}) (n : ℕ) :
     MeasurableSet {x | Hits (s x) (b x) n} := by
   unfold Hits
-  rw [Set.setOf_exists]
+  rw [Set.ofPred_exists]
   apply MeasurableSet.iUnion
   intro p
-  rw [Set.setOf_and, Set.setOf_forall]
+  rw [Set.ofPred_and, Set.ofPred_forall]
   exact (MeasurableSet.const _).inter (MeasurableSet.iInter fun i => h (p i))
 
 theorem count_measurable [MeasurableSpace X] {s : X → ℕ → A} {b : X → A}
@@ -45,7 +45,7 @@ theorem count_measurable [MeasurableSpace X] {s : X → ℕ → A} {b : X → A}
   intro y
   change MeasurableSet {x | count (s x) (b x) = count (s y) (b y)}
   simp only [count_eq_hits]
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   apply MeasurableSet.iInter
   intro n
   by_cases k : Hits (s y) (b y) n
@@ -57,7 +57,7 @@ theorem count_measurable [MeasurableSpace X] {s : X → ℕ → A} {b : X → A}
 theorem measurable_same [MeasurableSpace X] [Countable B] {f g : X → B → ℕ}
     (hf : Measurable f) (hg : Measurable g) :
     MeasurableSet {x | f x = g x} := by
-  simp only [funext_iff,Set.setOf_forall]
+  simp only [funext_iff,Set.ofPred_forall]
   apply MeasurableSet.iInter
   intro b
   have u : Measurable (fun x => f x b) := (measurable_pi_apply b).comp hf
@@ -127,15 +127,15 @@ noncomputable def graph [Countable B] (x : B → ℕ) : Bits := by
     | some (b,n) => decide (x b = n)
 
 theorem graph_injective [Countable B] : Function.Injective (graph (B:=B)) := by
-  letI := Encodable.ofCountable (B × ℕ)
+  let := Encodable.ofCountable (B × ℕ)
   intro s t h
   funext b
   have k := congrFun h (Encodable.encode (b,t b))
   simpa [graph,Encodable.encodek] using k
 
 theorem graph_measurable [Countable B] : Measurable (graph (B:=B)) := by
-  letI := Encodable.ofCountable (B × ℕ)
-  apply measurable_pi_lambda
+  let := Encodable.ofCountable (B × ℕ)
+  apply Measurable.of_eval
   intro k
   unfold graph
   cases Encodable.decode (α:=B × ℕ) k with
@@ -153,7 +153,7 @@ theorem pack_injective : Function.Injective (pack (B:=B)) := by
   exact Prod.ext (funext (fun b => congrFun h (some b))) (congrFun h none)
 
 theorem pack_measurable : Measurable (pack (B:=B)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   rintro (_|b)
   · exact measurable_snd
   · exact (measurable_pi_apply b).comp measurable_fst
@@ -162,7 +162,7 @@ noncomputable def listTypes [Countable B] (s : ℕ → B → ℕ) : Input :=
   fun n => graph (pack (tagged s n))
 
 theorem listTypes_measurable [Countable B] : Measurable (listTypes (B:=B)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   exact graph_measurable.comp (pack_measurable.comp (tagged_measurable measurable_id k))
 

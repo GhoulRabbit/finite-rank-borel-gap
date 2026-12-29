@@ -119,12 +119,12 @@ theorem point_profiles_eq {u v : Table} :
 
 theorem point_profiles_measurable : Measurable pointProfiles := by
   classical
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro b
   have k : MeasurableSet {u : Table | ∃ i, u j i = b} := by
-    rw [Set.setOf_exists]
+    rw [Set.ofPred_exists]
     refine MeasurableSet.iUnion (fun i => ?_)
     have c : Measurable (fun u : Table => u j i) :=
       (measurable_pi_apply i).comp (measurable_pi_apply j)

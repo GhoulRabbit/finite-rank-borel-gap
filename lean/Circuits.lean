@@ -57,7 +57,7 @@ theorem same_row (c : G.Circuit S) (hu : u ∈ S) (hv : v ∈ S) : u.1 = v.1 := 
 theorem whole_block (c : G.Circuit S) (hu : u ∈ S) :
     block r u.1 u.2.1 ⊆ S := by
   let p : Vertex r → Prop := fun t => t.2.1 = u.2.1
-  letI : DecidablePred p := fun t => Nat.decEq t.2.1 u.2.1
+  let : DecidablePred p := fun t => Nat.decEq t.2.1 u.2.1
   let X := block r u.1 u.2.1
   have out : ¬S ⊆ X := fun k => c.1 (G.hereditary k (G.single _ _))
   obtain ⟨v,hv,nv⟩ := not_subset.mp out

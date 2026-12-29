@@ -22,7 +22,7 @@ def uniform (r : ℕ) (x : ArrayOf A) : Coloring r A := fun u => x u.1 u.2.1
 
 theorem uniform_measurable (r : ℕ) [MeasurableSpace A] :
     Measurable (uniform (A:=A) r) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro u
   exact (measurable_pi_apply u.2.1).comp (measurable_pi_apply u.1)
 
@@ -70,9 +70,9 @@ theorem stripe_continuous [TopologicalSpace A] (a b : A) : Continuous (stripe a 
   exact (continuous_of_discreteTopology (f:=f)).comp (continuous_apply j)
 
 theorem stripe_measurable [MeasurableSpace A] (a b : A) : Measurable (stripe a b) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   let f : Bool → A := fun z => band a b (evenPairs 0 j + z.toNat) i
   exact (measurable_of_countable f).comp (measurable_pi_apply j)
@@ -96,9 +96,9 @@ theorem blockMatch_lower (A : Type) [MeasurableSpace A] [Infinite A] :
   let e := Infinite.natEmbedding A
   let f : Input → ArrayOf A := fun x j i => e (encode (evenPairs 0) x j i)
   refine ⟨f,?_,?_⟩
-  · apply measurable_pi_lambda
+  · apply Measurable.of_eval
     intro j
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact (measurable_of_countable e).comp
       ((measurable_pi_apply i).comp ((measurable_pi_apply j).comp

@@ -1,8 +1,8 @@
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 import Mathlib.Logic.Equiv.Set
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 
 /-!
 # Reordering a sequence with repetitions
@@ -38,20 +38,20 @@ theorem hits_iff {s : ℕ → A} {b : A} {n : ℕ} :
 theorem infinite_count {s : ℕ → A} {b : A} (h : Infinite (Fiber s b)) : count s b = 0 := by
   classical
   unfold count
-  exact dif_neg (fun k => by letI := k; exact h.false)
+  exact dite_eq_right (fun k => by let _ := k; exact h.false)
 
 theorem finite_count {s : ℕ → A} {b : A} [f : Fintype (Fiber s b)] :
     count s b = Fintype.card (Fiber s b) + 1 := by
   classical
   unfold count
-  rw [dif_pos (inferInstance : Finite (Fiber s b))]
+  rw [dite_eq_left (inferInstance : Finite (Fiber s b))]
   rw [Subsingleton.elim (Fintype.ofFinite (Fiber s b)) f]
 
 theorem hits_count {s : ℕ → A} {b : A} {n : ℕ} :
     Hits s b n ↔ count s b = 0 ∨ n < count s b := by
   rw [hits_iff]
   by_cases h : Finite (Fiber s b)
-  · letI := Fintype.ofFinite (Fiber s b)
+  · let _ := Fintype.ofFinite (Fiber s b)
     rw [finite_count]
     constructor
     · rintro ⟨p⟩
@@ -80,10 +80,10 @@ theorem fiber_equiv {s t : ℕ → A} {b : A} (h : count s b = count t b) :
     Nonempty (Fiber s b ≃ Fiber t b) := by
   classical
   by_cases i : Finite (Fiber s b)
-  · letI := Fintype.ofFinite (Fiber s b)
+  · let _ := Fintype.ofFinite (Fiber s b)
     rw [finite_count] at h
     by_cases j : Finite (Fiber t b)
-    · letI := Fintype.ofFinite (Fiber t b)
+    · let _ := Fintype.ofFinite (Fiber t b)
       rw [finite_count] at h
       exact ⟨Fintype.equivOfCardEq (Nat.succ.inj h)⟩
     · rw [infinite_count ⟨j⟩] at h
@@ -92,13 +92,13 @@ theorem fiber_equiv {s t : ℕ → A} {b : A} (h : count s b = count t b) :
     rw [infinite_count hi] at h
     have hj : Infinite (Fiber t b) := by
       refine ⟨fun k => ?_⟩
-      letI := Fintype.ofFinite (Fiber t b)
+      let _ := Fintype.ofFinite (Fiber t b)
       rw [finite_count] at h
       omega
-    letI := Encodable.ofCountable (Fiber s b)
-    letI := Encodable.ofCountable (Fiber t b)
-    letI := Denumerable.ofEncodableOfInfinite (Fiber s b)
-    letI := Denumerable.ofEncodableOfInfinite (Fiber t b)
+    let _ := Encodable.ofCountable (Fiber s b)
+    let _ := Encodable.ofCountable (Fiber t b)
+    let _ := Denumerable.ofEncodableOfInfinite (Fiber s b)
+    let _ := Denumerable.ofEncodableOfInfinite (Fiber t b)
     exact ⟨(Denumerable.eqv _).trans (Denumerable.eqv _).symm⟩
 
 def Matches (s t : ℕ → A) : Prop := ∃ p : Equiv.Perm ℕ, ∀ i, s i = t (p i)

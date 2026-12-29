@@ -63,7 +63,7 @@ theorem dependent_seed (one : ∀ x, S.rankOne x)
     exact b ((not_nonempty_iff_eq_empty.mp h).symm ▸ S.empty)
   obtain ⟨x,hx⟩ := nonempty
   let X := T.erase x
-  have xx : x ∉ X := not_mem_erase _ _
+  have xx : x ∉ X := notMem_erase _ _
   have ins : insert x X = T := insert_erase hx
   have sub : X ⊂ T := erase_ssubset hx
   have i := ok X sub

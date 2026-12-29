@@ -71,7 +71,7 @@ theorem infinite_lower [NeZero r] (A : Type) [Infinite A] [MeasurableSpace A] :
   let f := Infinite.natEmbedding A
   let m := evenPairs 0
   refine ⟨fun x => f ∘ paint r m x,?_,?_⟩
-  · apply measurable_pi_lambda
+  · apply Measurable.of_eval
     intro u
     exact (measurable_of_countable f).comp
       ((measurable_pi_apply u).comp (paint_continuous r m).measurable)

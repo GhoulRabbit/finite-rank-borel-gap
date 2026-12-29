@@ -52,14 +52,14 @@ noncomputable def profiles (x : Coloring r A) (j : ℕ) : Kind r A → ℕ :=
 
 theorem profiles_measurable [Countable A] [MeasurableSpace A] [MeasurableSingletonClass A] :
     Measurable (profiles (r:=r) (A:=A)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro b
   apply count_measurable
   intro i
   have proj : Measurable (fun x : Coloring r A => fun t => x (j,i,t)) :=
-    measurable_pi_lambda _ (fun t => measurable_pi_apply (j,i,t))
+    Measurable.of_eval (fun t => measurable_pi_apply (j,i,t))
   exact proj (Set.Countable.measurableSet (Set.to_countable {a | kind a = b}))
 
 namespace Geometry
@@ -102,9 +102,9 @@ theorem finite_smooth [NeZero r] (A : Type) [Finite A]
     [MeasurableSpace A] [MeasurableSingletonClass A] :
     ∃ f : Coloring r A → Bits, Reduces G.Colored Eq f := by
   classical
-  letI := Fintype.ofFinite A
+  let := Fintype.ofFinite A
   have h : Measurable (fun x : Coloring r A => count (profiles x)) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro b
     apply count_measurable
     intro j

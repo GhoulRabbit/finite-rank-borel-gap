@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/finite-rank-borel-gap/) · [TeX source](paper.tex) · [Lean proofs](lean/README.md) · [Citation](CITATION.cff)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/finite-rank-borel-gap/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/finite-rank-borel-gap/tree/d988b4e4c416ae6454fc0bca7ba12dc04aa1c3ad). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Isomorphism degrees of countable models
 
 Can isomorphism of countable models lie strictly between equality of reals and equality of countable sets of reals?
@@ -38,7 +40,7 @@ Marker treated theories with uncountably many types over the empty set. Shelah, 
 
 The Lean proofs cover the finite configuration, the circuit and symmetry arguments, and the Borel reductions of Section 4. The steps involving models use explicit inputs for independence, transport of the visible points, their dimensions, the Borel filling and the permutations that lift. The model-theoretic construction and the smooth side of the dichotomy are proved in the paper. The verification record lists axiom dependencies for 126 named proofs across 13 modules.
 
-[Lean statements and reproduction](lean/README.md) · [Lean record](lean/verification.txt)
+[Lean statements and reproduction](lean/README.md) · [Lean record](lean/verification-4.37.1.json)
 
 The independent finite tests over the field of 101 elements classify 300,176 subsets by rank, find 234 circuits and recover 26,432 two-row inputs and 32,768 single-point assignments. A negative control exhibits two different inputs with identical ungrouped histograms.
 

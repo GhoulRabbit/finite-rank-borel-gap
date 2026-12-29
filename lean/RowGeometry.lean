@@ -39,7 +39,7 @@ theorem mem_block {u : Vertex r} {j i : ℕ} :
 @[simp]
 theorem mem_bundle {u : Vertex r} {j : ℕ} {I : Finset ℕ} :
     u ∈ bundle r j I ↔ u.1 = j ∧ u.2.1 ∈ I := by
-  simp [bundle, and_left_comm, and_assoc, and_comm]
+  simp [bundle, and_assoc, and_comm]
 
 theorem block_disjoint {j i k : ℕ} (h : i ≠ k) :
     Disjoint (block r j i) (block r j k) := by

@@ -1,0 +1,795 @@
+{
+  "auditImports": [
+    "PetalSeed.lean",
+    "Examples.lean"
+  ],
+  "axiomChanges": {
+    "Rows.Supports.high_seed": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Rows.even_spaced": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Rows.unmap": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "Rows.Example.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.geometry_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.point_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.rows_apart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.separate_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Example.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.family_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.final_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.finite_palette": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.infinite_palette": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.jump_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.one_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.relation_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Filling.relation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.Preserves.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.Preserves.circuit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.Preserves.inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.Preserves.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.Preserves.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.bad_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.circuit_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.circuit_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.circuit_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.colored_iff_profiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.common_circuit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.contains_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.contains_circuit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.countable_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.countably_infinite_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.finite_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.finite_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.has_dep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.ind_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.infinite_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.moved_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.moved_dep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.no_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.one_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.paint_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.preserves_rearrange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.recolor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.same_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.same_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.symmetries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.threshold_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.threshold_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.threshold_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.threshold_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.uniform_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.uniform_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.uniform_infinite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.uniform_one": [
+      "Quot.sound"
+    ],
+    "Rows.Geometry.uniform_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.weight_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Geometry.whole_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Marking.index_onto": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Marking.reflects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Matches.range": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Reduces.trans": [],
+    "Rows.Spaced.decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Spaced.range_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Supports.dependent_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Supports.high_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.Supports.seed_of_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.above_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.avoid_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.band_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.band_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.blockMatch_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.block_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.block_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.block_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.block_restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.block_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.bundle_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.card_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.code_match": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.copies_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.copies_match": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.copies_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.count_eq_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.count_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.encode_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.even_spaced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.fiber_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.finite_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.floor_spaced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.graph_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.graph_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.hits_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.hits_iff": [],
+    "Rows.hits_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.infinite_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.kind_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.listTypes_jump": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.listTypes_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.match_iff_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.measurable_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.mem_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.mem_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.pack_injective": [
+      "Quot.sound"
+    ],
+    "Rows.pack_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.paint_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.paint_match": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_profiles_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_profiles_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.point_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.profiles_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.rearrange_apply": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.shift_apply": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.split_permutation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.stripe_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.stripe_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.stripe_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.tagged_matches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.tagged_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.tagged_occurs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.uniform_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.unmap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rows.zero_hits": []
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Multiplicity.lean",
+      "sha256": "6f87dc7d43dc31902079040116891091fc028155b3ea19e92789e215b8c3d595",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "RowGeometry.lean",
+      "sha256": "1da963626e99e89f0541c533052d002e95a4799e9b05f3bc2a13ca9054c640c8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "PetalSeed.lean",
+      "sha256": "f63a01962c4adf0d89ecfae1f549ce512d57cb822500600b62bc930b39f4dbbc",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Multiplicity.lean"
+      ],
+      "path": "BorelCodes.lean",
+      "sha256": "e54c05fa5fef3cbddbadeefa07e2abff38362ecf3b49c8709ec550d4b7cbaafe",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RowGeometry.lean"
+      ],
+      "path": "Circuits.lean",
+      "sha256": "da73de6db475387b127bfe1067bcbfd0abce67c9482f028456fa14bf7e3ded63",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BorelCodes.lean"
+      ],
+      "path": "SeparatedPairs.lean",
+      "sha256": "cdbbf1304c067aafba2192856644861f357d3b4aa7ed442fb27c659825beb0d8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Circuits.lean"
+      ],
+      "path": "BlockSymmetry.lean",
+      "sha256": "d12177493e045af066c8a46fc87e84a0282f2ee225358a7f71a17efb371419b1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BlockSymmetry.lean",
+        "BorelCodes.lean"
+      ],
+      "path": "Colors.lean",
+      "sha256": "fcba8a5b827d5f46261e537b725f6fb5b71fd0cd8b7615d700ab76b62e81c3ed",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Colors.lean",
+        "SeparatedPairs.lean"
+      ],
+      "path": "ColorLower.lean",
+      "sha256": "3b17a2faeb6ea407c2dae61d1be5840cadcabd745e764c015526cc42c465a14c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ColorLower.lean"
+      ],
+      "path": "BlockPalette.lean",
+      "sha256": "2b439993f9fd31862f2692a1c2beccdbbedaea0a633e7e8d2ad08172243461df",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ColorLower.lean"
+      ],
+      "path": "Visible.lean",
+      "sha256": "b97c17a763a032c38422a7eeefac7b7da77815fc3c15d4a3ec2a50a4ac612b0f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BlockPalette.lean",
+        "Visible.lean"
+      ],
+      "path": "Families.lean",
+      "sha256": "a83c9df53ffd90341720a53984f8019f5c942e3ae70731e2f4639e1706009754",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Families.lean"
+      ],
+      "path": "Examples.lean",
+      "sha256": "6c4c607eeb3ebaf9bc7dc53d94f7ff8ea4ac2846229e62d7377efffd517d851c",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "d988b4e4c416ae6454fc0bca7ba12dc04aa1c3ad",
+  "priorAxiomCount": 126,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 13,
+  "warningCount": 0
+}
